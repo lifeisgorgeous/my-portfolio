@@ -8,11 +8,11 @@ export default function Hero() {
         <div className="hero-content animate-fade-in">
           <p className="hero-greeting font-mono">Hello, I'm {greetings.name}</p>
           <h1 className="hero-title">
-            <span className="text-gradient">Data Analytics</span> & <br />
-            Technical Product Management.
+            <span className="text-gradient">Technical Product Manager</span> <br />
+            & Data Analytics Leader.
           </h1>
           <p className="hero-subtitle">
-            Aligned and led tough tasks towards a better conclusion, helped decision making.
+            Building data-driven products at the intersection of analytics, empathy, and execution — impacting millions of users across OTT, MCN & Studio ecosystems.
           </p>
           <div className="hero-actions">
             <a href="#experience" className="btn-primary">View My Impact</a>
@@ -21,6 +21,23 @@ export default function Hero() {
                 View Resume
               </a>
             )}
+            <a href="mailto:solaimanhridoy@gmail.com" className="btn-secondary">
+              📩 Say Hello
+            </a>
+          </div>
+          <div className="hero-stats">
+            <div className="stat">
+              <span className="stat-number font-mono">4+</span>
+              <span className="stat-label">Years Experience</span>
+            </div>
+            <div className="stat">
+              <span className="stat-number font-mono">M+</span>
+              <span className="stat-label">Users Impacted</span>
+            </div>
+            <div className="stat">
+              <span className="stat-number font-mono">50%</span>
+              <span className="stat-label">Faster Decisions</span>
+            </div>
           </div>
         </div>
       </div>
@@ -78,17 +95,18 @@ export default function Hero() {
         }
 
         .hero-subtitle {
-          font-size: clamp(1.2rem, 2vw, 1.5rem);
+          font-size: clamp(1.1rem, 2vw, 1.35rem);
           color: var(--text-secondary);
-          margin-bottom: 3rem;
-          max-width: 600px;
-          line-height: 1.6;
+          margin-bottom: 2.5rem;
+          max-width: 650px;
+          line-height: 1.7;
         }
 
         .hero-actions {
           display: flex;
           gap: 1.5rem;
           flex-wrap: wrap;
+          margin-bottom: 4rem;
         }
 
         .btn-primary, .btn-secondary {
@@ -124,6 +142,40 @@ export default function Hero() {
         .btn-secondary:hover {
           background: rgba(255, 255, 255, 0.05);
           border-color: var(--text-primary);
+        }
+
+        .hero-stats {
+          display: flex;
+          gap: 3rem;
+          flex-wrap: wrap;
+        }
+
+        .stat {
+          display: flex;
+          flex-direction: column;
+          gap: 0.25rem;
+        }
+
+        .stat-number {
+          font-size: 2rem;
+          font-weight: 700;
+          background: linear-gradient(135deg, var(--neon-blue), var(--neon-purple));
+          -webkit-background-clip: text;
+          -webkit-text-fill-color: transparent;
+          background-clip: text;
+        }
+
+        .stat-label {
+          font-size: 0.85rem;
+          color: var(--text-muted);
+          text-transform: uppercase;
+          letter-spacing: 1px;
+        }
+
+        @media (max-width: 480px) {
+          .hero-stats {
+            gap: 2rem;
+          }
         }
       `}</style>
     </section>

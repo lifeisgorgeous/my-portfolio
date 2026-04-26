@@ -3,8 +3,10 @@ import Head from 'next/head';
 import { seoData } from '../portfolio';
 
 const Hero = dynamic(() => import('../components/Hero'));
+const About = dynamic(() => import('../components/About'));
 const ModernSkills = dynamic(() => import('../components/ModernSkills'));
 const ExperienceTL = dynamic(() => import('../components/ExperienceTL'));
+const Certifications = dynamic(() => import('../components/Certifications'));
 const ModernProjects = dynamic(() => import('../components/ModernProjects'));
 const ModernFooter = dynamic(() => import('../components/ModernFooter'));
 
@@ -19,8 +21,10 @@ export default function Home() {
       </Head>
       <main className="portfolio-main">
         <Hero />
+        <About />
         <ModernSkills />
         <ExperienceTL />
+        <Certifications />
         <ModernProjects />
         <ModernFooter />
       </main>

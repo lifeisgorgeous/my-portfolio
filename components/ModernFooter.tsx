@@ -7,16 +7,16 @@ export default function ModernFooter() {
       <div className="container">
         <div className="footer-content">
           <div className="footer-personal">
-            <h3 className="footer-title">Beyond the Data</h3>
+            <h3 className="footer-title">Let's Build Something Meaningful</h3>
             <p className="footer-desc">
-              I am someone who loves music, enjoys traveling to different places & foods, 
-              blending insights with melody, and letting data analysis dance to the rhythm of exploration. 
-              Join me on this journey!
+              I believe that great products are built at the intersection of data, empathy, and execution.
+              If you're building something meaningful in the space of data, product, or digital media — or
+              if you'd just like to exchange thoughts on data-driven product strategy, I'd love to connect.
             </p>
           </div>
           
           <div className="footer-connect">
-            <h3 className="footer-title">Let's Connect</h3>
+            <h3 className="footer-title">Connect</h3>
             <div className="social-links">
               {socialLinks.linkedin && (
                 <a href={socialLinks.linkedin} target="_blank" rel="noreferrer" aria-label="LinkedIn">
@@ -39,13 +39,11 @@ export default function ModernFooter() {
                 </a>
               )}
             </div>
-            {socialLinks.url && (
-                <div style={{marginTop: '1rem'}}>
-                  <a href={`mailto:contact@solaimanhridoy.com`} className="contact-email">
-                    Say Hello
-                  </a>
-                </div>
-            )}
+            <div style={{marginTop: '1.5rem', display: 'flex', flexDirection: 'column', gap: '0.5rem'}}>
+              <a href="mailto:solaimanhridoy@gmail.com" className="contact-email">
+                📩 solaimanhridoy@gmail.com
+              </a>
+            </div>
           </div>
         </div>
         
@@ -140,7 +138,7 @@ export default function ModernFooter() {
           color: var(--neon-blue);
           font-family: var(--font-mono);
           text-decoration: none;
-          font-size: 1.1rem;
+          font-size: 1rem;
         }
 
         .contact-email:hover {

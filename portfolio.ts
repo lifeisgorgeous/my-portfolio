@@ -15,7 +15,7 @@ export const greetings: GreetingsType = {
   name: 'Solaiman Hridoy',
   title: "Hi! I'm Solaiman",
   description:
-      "I'm a passionate Data professional born in vibrant Chittagong and working in Dhaka. By day, I harness Analytics, Automation, SQL, Python, and R to elevate digital media, ensuring decisions are made 50% faster and client satisfaction gets a 15% boost. Beyond the data, I am someone who loves music, enjoys traveling to different places & foods, blending insights with melody, and letting data analysis dance to the rhythm of exploration. Join me on this journey where the world of analytics meets the thrill of adventure!",
+      "I'm a data-driven Technical Product Manager at Bongo, with 4+ years of experience in data analytics and Technical Product Management. I bridge the gap between data and product — leading analytics for revenue performance, subscriber metrics, and stakeholder-facing dashboards while owning product planning, writing feature stories, and aligning with engineering, content, and business teams across Bongo's OTT, MCN and Studio ecosystem impacting millions of users.",
   resumeLink:
     'https://www.canva.com/design/DAExkMYMIDw/L0ryYqGCOjf0AAYrdh_0Gg/view?utm_content=DAExkMYMIDw&utm_campaign=designshare&utm_medium=link&utm_source=publishsharelink',
 };
@@ -37,23 +37,21 @@ export const socialLinks: SocialLinksType = {
 
 export const skillsSection: SkillsSectionType = {
   title: 'What I do',
-  subTitle: 'An Analyst Who Loves To Explore Tech and Data',
+  subTitle: 'Technical Product Manager & Data Analytics Leader',
   data: [
     {
-      title: 'Data, Information, Insight',
-      lottieAnimationFile: '/lottie/skills/cloudinfra.json', // Path of Lottie Animation JSON File
+      title: 'Product & Analytics',
+      lottieAnimationFile: '/lottie/skills/cloudinfra.json',
       skills: [
         emoji(
-          '⚡ Automating reports and dashboards.'
+          '⚡ Owning product planning, writing feature stories & aligning cross-functional teams'
         ),
-        emoji('⚡ Providing insights and recommendations from campaign data.'),
-        emoji('⚡ Communicating technical results and collaborate cross-functionally.'),
+        emoji('⚡ Building dashboards & data stories for revenue, retention & subscriber metrics'),
+        emoji('⚡ Driving automation of reporting pipelines, cutting manual ops by 40%'),
+        emoji('⚡ Leading cohort analysis & segmentation across OTT, Facebook & YouTube platforms'),
+        emoji('⚡ Facilitating grooming, sprint planning & stakeholder communication'),
       ],
       softwareSkills: [
-        {
-          skillName: 'Statistics',
-          iconifyTag: 'noto-v1:input-numbers',
-        },
         {
           skillName: 'Python',
           iconifyTag: 'logos:python',
@@ -63,15 +61,11 @@ export const skillsSection: SkillsSectionType = {
           iconifyTag: 'vscode-icons:file-type-r',
         },
         {
-          skillName: 'PostgreSQL',
+          skillName: 'SQL / PostgreSQL',
           iconifyTag: 'vscode-icons:file-type-pgsql',
         },
         {
-          skillName: 'Excel or Spreadsheet',
-          iconifyTag: 'vscode-icons:file-type-excel2',
-        },
-        {
-          skillName: 'Looker or Data Studio',
+          skillName: 'Looker Studio',
           iconifyTag: 'logos:google-data-studio',
         },
         {
@@ -79,20 +73,32 @@ export const skillsSection: SkillsSectionType = {
           iconifyTag: 'logos:tableau-icon',
         },
         {
-          skillName: 'Presentation',
-          iconifyTag: 'vscode-icons:file-type-powerpoint',
+          skillName: 'Google Analytics 4',
+          iconifyTag: 'logos:google-analytics',
+        },
+        {
+          skillName: 'Excel / Sheets',
+          iconifyTag: 'vscode-icons:file-type-excel2',
+        },
+        {
+          skillName: 'Jira',
+          iconifyTag: 'logos:jira',
+        },
+        {
+          skillName: 'GitHub',
+          iconifyTag: 'akar-icons:github-fill',
         },
         {
           skillName: 'Canva',
           iconifyTag: 'devicon:canva',
         },
         {
-          skillName: 'GA4',
-          iconifyTag: 'logos:google-analytics',
+          skillName: 'Presentation',
+          iconifyTag: 'vscode-icons:file-type-powerpoint',
         },
         {
-          skillName: 'Github',
-          iconifyTag: 'akar-icons:github-fill',
+          skillName: 'Statistics',
+          iconifyTag: 'noto-v1:input-numbers',
         },
       ],
     },
@@ -101,16 +107,20 @@ export const skillsSection: SkillsSectionType = {
 
 export const SkillBars: SkillBarsType[] = [
   {
-    Stack: 'Big Data Cleaning and Preprocessing', //Insert stack or technology you have experience in
-    progressPercentage: '90', //Insert relative proficiency in percentage
+    Stack: 'Product Management & Strategy',
+    progressPercentage: '85',
   },
   {
-    Stack: 'Data Visualization and Insights',
+    Stack: 'Data Analytics & Visualization',
+    progressPercentage: '95',
+  },
+  {
+    Stack: 'Automation & Programming',
     progressPercentage: '80',
   },
   {
-    Stack: 'Automation with Programming Scripts',
-    progressPercentage: '70',
+    Stack: 'Cross-functional Leadership',
+    progressPercentage: '90',
   },
 ];
 
@@ -132,41 +142,112 @@ export const educationInfo: EducationType[] = [
 
 export const experience: ExperienceType[] = [
   {
+    role: 'Technical Product Manager',
+    company: 'Bongo (Stellar Digital Limited)',
+    companyLogo: '/img/icons/common/bongo.png',
+    date: 'May 2025 – Present',
+    desc: 'Product Management · Technical Strategy · Cross-functional Leadership · OTT Platform · AI Product Strategy · Agile · Scrum',
+    descBullets: [
+      "Drove full automation of dashboards, cutting manual ops by 40% and ensuring 24/7 availability",
+      "Proposed and led Content ID standardization across platforms, achieving 85% match accuracy and 100% stakeholder adoption",
+      "Owned data-to-product handoff for Mojo features, directly improving feature-to-user alignment and delivery time by 25%",
+      "Facilitated grooming and planning with engineering, product, and ops, improving team velocity by 35%",
+      "Mentored junior analysts and bridged team gaps, raising output quality and onboarding speed by 50%",
+      "Successfully transitioned into product ownership through applied AI product strategy and execution",
+    ],
+  },
+  {
     role: 'Senior Analytics Executive',
     company: 'Bongo (Stellar Digital Limited)',
     companyLogo: '/img/icons/common/bongo.png',
-    date: 'Feb 2022 – Present',
-    desc: 'Skills: Web Analytics · Data Analytics · Dashboard · Analytical Skills · Google Data Studio · Video Analytics · Google Sheets · Google Analytics · Problem Solving · Tableau',
+    date: 'Feb 2023 – Apr 2025',
+    desc: 'Data Analytics · SQL · Python · R · Dashboards · Google Analytics · Looker Studio · Tableau · Web Analytics',
     descBullets: [
       "Automated monthly and weekly content reports and dashboards, reducing reporting time by 50% and saving the team 20 hours per week.",
-      "Generated comprehensive reports summarizing campaign data and key insights using SQL query, leading to a 25% increase in campaign optimization efficiency and a 15% boost in client satisfaction",
+      "Generated comprehensive reports summarizing campaign data and key insights using SQL query, leading to a 25% increase in campaign optimization efficiency and a 15% boost in client satisfaction.",
       "Utilized Python programming and R script for data automation, resulting in a 30% reduction in manual workload and increased report accuracy.",
-      "Conducted in-depth web analytics and leveraged Google Analytics to drive a 15% increase in website traffic, leading to a 10% rise in online sasles conversions."
+      "Conducted in-depth web analytics and leveraged Google Analytics to drive a 15% increase in website traffic, leading to a 10% rise in online sales conversions.",
     ],
   },
   {
-    role: 'Data Anlyst Intern',
-    company: 'Upskill Bangladesh',
-    companyLogo: '/img/icons/common/upskill.jpeg',
-    date: 'Dec 2021 - Jan 2022',
-    desc: 'Google Sheets · Tableau · Microsoft Excel · Google Analytics · Problem Solving · Data Analysis · Data Visualization',
+    role: 'Analytics Executive',
+    company: 'Bongo (Stellar Digital Limited)',
+    companyLogo: '/img/icons/common/bongo.png',
+    date: 'Feb 2022 – Jan 2023',
+    desc: 'SQL · Google Data Studio · Data Collection · Data Analysis · Campaign Analytics · Cross-functional Collaboration',
     descBullets: [
-      'Performing analysis of EdTech project datasets including data collection, data management, data cleanup & data visualization',
-      'Implementation of web analytics by setting goals and tracking funnels on google analytics.',
-      'Creating reports by analyzing historical data to drive business insights and communicate findings with the core team.',
+      "Automated monthly and weekly content reports and dashboards, streamlining reporting processes and saving the team valuable time.",
+      "Generated comprehensive reports summarizing campaign data and key insights, enabling quick identification of improvement areas.",
+      "Collaborated with cross-functional teams to collect, analyze, and interpret data from multiple platforms, resulting in actionable recommendations and improved campaign performance.",
     ],
   },
   {
-    role: 'Full Stack Web Developer Intern',
+    role: 'Data Analyst',
+    company: 'Upskill',
+    companyLogo: '/img/icons/common/upskill.jpeg',
+    date: 'Dec 2021 – Jan 2022',
+    desc: 'Data Analysis · Data Visualization · Google Analytics · Microsoft Excel · Google Sheets · Tableau',
+    descBullets: [
+      'Conducted comprehensive analysis of EdTech project datasets, involving data collection, management, and cleanup, resulting in a 20% improvement in data accuracy.',
+      'Leveraged statistical data analysis and data visualization to create insightful reports, enabling the core team to make data-driven decisions that contributed to a 10% increase in user engagement.',
+    ],
+  },
+  {
+    role: 'Full Stack Web Developer',
     company: 'Rfera Technology',
     companyLogo: '/img/icons/common/rfera.jpeg',
-    date: 'Mar 2021 - June 2021',
-    desc: 'Skills: Vuex · Django REST Framework · Internet of Things (IoT) · Sigfox · Python (Programming Language) · Problem Solving · JavaScript · Django · SQL · PostgreSQL · Vue.js',
+    date: 'Mar 2021 – Jun 2021',
+    desc: 'Python · Django · Vue.js · PostgreSQL · REST APIs · IoT · Postman',
     descBullets: [
-      "Writing the source code and documentation for an IOT-based project using Python, Django, and Vuejs.",
-      "Testing API with Postman Tool",
-      "Aligning with the company's core values and other disciplines by teamwork."
+      "Writing the source code and documentation for an IOT-based project using Python, Django, and Vue.js.",
+      "Testing API with Postman",
+      "Aligning with the company's core values and other disciplines by teamwork.",
     ],
+  },
+];
+
+export const certifications = [
+  {
+    name: 'IBM AI Product Manager Specialization',
+    issuer: 'Coursera',
+    date: 'Aug 2025',
+    credentialId: '1MFL3XM0DBNN',
+    link: '',
+  },
+  {
+    name: 'Product Management Essentials',
+    issuer: 'Coursera',
+    date: 'Aug 2025',
+    credentialId: '',
+    link: '',
+  },
+  {
+    name: 'Product Management: An Introduction',
+    issuer: 'IBM',
+    date: 'Aug 2025',
+    credentialId: 'NIK5DXXC55EE',
+    link: '',
+  },
+  {
+    name: 'Google Data Analytics Professional Certificate',
+    issuer: 'Google',
+    date: 'Dec 2021',
+    credentialId: 'GDZJX37YJV5P',
+    link: '',
+  },
+  {
+    name: 'Problem Solving (Basic) Certificate',
+    issuer: 'HackerRank',
+    date: '',
+    credentialId: '3c91b9e17b6b',
+    link: '',
+  },
+  {
+    name: 'ICPC Regional Dhaka Participant',
+    issuer: 'ICPC',
+    date: 'Nov 2018',
+    credentialId: '4RZA66VGPVGT',
+    link: '',
   },
 ];
 
@@ -201,9 +282,9 @@ export const showContactUs: boolean = false;
 
 // See object prototype on /types/section.ts page
 export const seoData: SEODataType = {
-  title: 'Solaiman Hridoy',
+  title: 'Solaiman Hridoy | Technical Product Manager',
   description:
-    'A passionate Full Stack Data Analyst and Analytics Developer.',
+    'Technical Product Manager at Bongo with 4+ years in data analytics and product management. Specializing in OTT platform optimization, data-driven product strategy, and cross-functional leadership.',
   author: 'Solaiman Hridoy',
   image: 'https://avatars3.githubusercontent.com/u/59178380?v=4',
   url: 'https://solaimanhridoy.com',
@@ -211,7 +292,10 @@ export const seoData: SEODataType = {
     'Solaiman',
     'Solaiman Hridoy',
     'Portfolio',
-    'Solaiman Portfolio ',
-    'Solaiman Hridoy Portfolio',
+    'Technical Product Manager',
+    'Data Analytics',
+    'Bongo',
+    'OTT Platform',
+    'Product Management',
   ],
 };
