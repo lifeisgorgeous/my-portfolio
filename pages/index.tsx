@@ -1,39 +1,41 @@
 import dynamic from 'next/dynamic';
-import Head from 'next/head';
-import { seoData } from '../portfolio';
+import SEO from '../components/SEO';
 
+const Navbar = dynamic(() => import('../components/Navbar'));
 const Hero = dynamic(() => import('../components/Hero'));
+const ImpactMetrics = dynamic(() => import('../components/ImpactMetrics'));
 const About = dynamic(() => import('../components/About'));
-const ModernSkills = dynamic(() => import('../components/ModernSkills'));
-const ExperienceTL = dynamic(() => import('../components/ExperienceTL'));
+const HowIWork = dynamic(() => import('../components/HowIWork'));
+const Experience = dynamic(() => import('../components/Experience'));
+const CaseStudies = dynamic(() => import('../components/CaseStudies'));
+const Skills = dynamic(() => import('../components/Skills'));
 const Certifications = dynamic(() => import('../components/Certifications'));
-const ModernProjects = dynamic(() => import('../components/ModernProjects'));
-const ModernFooter = dynamic(() => import('../components/ModernFooter'));
+const CurrentlyExploring = dynamic(() => import('../components/CurrentlyExploring'));
+const WritingInsights = dynamic(() => import('../components/WritingInsights'));
+const Personality = dynamic(() => import('../components/Personality'));
+const ContactCTA = dynamic(() => import('../components/ContactCTA'));
+const Footer = dynamic(() => import('../components/Footer'));
 
 export default function Home() {
   return (
     <>
-      <Head>
-        <title>{seoData.title}</title>
-        <meta name="description" content={seoData.description} />
-        <meta name="keywords" content={seoData.keywords?.join(', ')} />
-        <meta name="author" content={seoData.author} />
-      </Head>
-      <main className="portfolio-main">
+      <SEO />
+      <Navbar />
+      <main>
         <Hero />
+        <ImpactMetrics />
         <About />
-        <ModernSkills />
-        <ExperienceTL />
+        <HowIWork />
+        <Experience />
+        <CaseStudies />
+        <Skills />
         <Certifications />
-        <ModernProjects />
-        <ModernFooter />
+        <CurrentlyExploring />
+        <WritingInsights />
+        <Personality />
+        <ContactCTA />
       </main>
-
-      <style jsx global>{`
-        html {
-          scroll-behavior: smooth;
-        }
-      `}</style>
+      <Footer />
     </>
   );
 }

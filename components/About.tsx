@@ -1,202 +1,230 @@
-import React from 'react';
-import { greetings } from '../portfolio';
+import React, { useEffect, useRef } from 'react';
+import { aboutData, journeyMilestones } from '../portfolio';
 
 export default function About() {
-  return (
-    <section id="about" className="section about-section">
-      <div className="container">
-        <h2 className="section-title">
-          <span className="text-gradient">About Me</span>
-          <span className="dot">.</span>
-        </h2>
+  const sectionRef = useRef<HTMLElement>(null);
 
-        <div className="about-grid">
-          <div className="about-content">
-            <p className="about-text">
-              {greetings.description}
-            </p>
-            <div className="about-highlights">
-              <div className="highlight-item">
-                <div className="highlight-icon">🎯</div>
-                <div>
-                  <h4 className="highlight-title">Product & Data</h4>
-                  <p className="highlight-desc">Bridging the gap between data insights and product decisions for millions of users</p>
+  useEffect(() => {
+    const el = sectionRef.current;
+    if (!el) return;
+    const observer = new IntersectionObserver(
+      ([entry]) => { if (entry.isIntersecting) el.classList.add('visible'); },
+      { threshold: 0.1 }
+    );
+    observer.observe(el);
+    return () => observer.disconnect();
+  }, []);
+
+  return (
+    <section id="about" className="about section reveal" ref={sectionRef}>
+      <div className="container">
+        <span className="section-label">About</span>
+        <h2 className="section-title">{aboutData.title}</h2>
+
+        <div className="about__grid">
+          <div className="about__narrative">
+            {aboutData.narrative.map((para, i) => (
+              <p key={i} className="about__para">{para}</p>
+            ))}
+
+            <div className="about__highlights">
+              {aboutData.highlights.map((h, i) => (
+                <div className="about__highlight" key={i}>
+                  <span className="about__highlight-icon">{h.icon}</span>
+                  <div>
+                    <h4 className="about__highlight-title">{h.title}</h4>
+                    <p className="about__highlight-desc">{h.desc}</p>
+                  </div>
                 </div>
-              </div>
-              <div className="highlight-item">
-                <div className="highlight-icon">🚀</div>
-                <div>
-                  <h4 className="highlight-title">Impact-Driven</h4>
-                  <p className="highlight-desc">Optimizing platform features across OTT, MCN & Studio ecosystems at Bongo</p>
-                </div>
-              </div>
-              <div className="highlight-item">
-                <div className="highlight-icon">🤝</div>
-                <div>
-                  <h4 className="highlight-title">Cross-functional Leader</h4>
-                  <p className="highlight-desc">Aligning engineering, content, and business teams around data-driven strategy</p>
-                </div>
-              </div>
+              ))}
             </div>
           </div>
 
-          <div className="about-journey">
-            <h3 className="journey-title font-mono">My Journey</h3>
-            <div className="journey-steps">
-              <div className="journey-step">
-                <span className="journey-year font-mono">2021</span>
-                <span className="journey-label">CS Graduate & Full Stack Dev</span>
-              </div>
-              <div className="journey-step">
-                <span className="journey-year font-mono">2022</span>
-                <span className="journey-label">Analytics Executive at Bongo</span>
-              </div>
-              <div className="journey-step">
-                <span className="journey-year font-mono">2023</span>
-                <span className="journey-label">Senior Analytics Executive</span>
-              </div>
-              <div className="journey-step active">
-                <span className="journey-year font-mono">2025</span>
-                <span className="journey-label">Technical Product Manager</span>
-              </div>
+          <div className="about__journey">
+            <h3 className="about__journey-title font-mono">Professional Journey</h3>
+            <div className="about__timeline">
+              {journeyMilestones.map((milestone, i) => (
+                <div className={`about__milestone ${milestone.isCurrent ? 'about__milestone--current' : ''}`} key={i}>
+                  <div className="about__milestone-marker">
+                    <span className="about__milestone-dot"></span>
+                    {i < journeyMilestones.length - 1 && <span className="about__milestone-line"></span>}
+                  </div>
+                  <div className="about__milestone-content">
+                    <span className="about__milestone-year font-mono">{milestone.year}</span>
+                    <h4 className="about__milestone-title">{milestone.title}</h4>
+                    <p className="about__milestone-desc">{milestone.description}</p>
+                  </div>
+                </div>
+              ))}
             </div>
           </div>
         </div>
       </div>
 
       <style jsx>{`
-        .about-section {
-          background-color: var(--bg-surface);
-          position: relative;
+        .about {
+          background: var(--bg-deep);
         }
 
-        .section-title {
-          font-size: clamp(2rem, 4vw, 3rem);
-          margin-bottom: 4rem;
-        }
-
-        .dot {
-          color: var(--neon-blue);
-        }
-
-        .about-grid {
+        .about__grid {
           display: grid;
           grid-template-columns: 1fr;
-          gap: 4rem;
+          gap: var(--space-3xl);
+          margin-top: var(--space-2xl);
         }
 
-        @media (min-width: 992px) {
-          .about-grid {
-            grid-template-columns: 3fr 2fr;
+        @media (min-width: 1024px) {
+          .about__grid {
+            grid-template-columns: 1.2fr 1fr;
           }
         }
 
-        .about-text {
-          color: var(--text-secondary);
-          font-size: 1.1rem;
-          line-height: 1.8;
-          margin-bottom: 3rem;
-        }
-
-        .about-highlights {
+        .about__narrative {
           display: flex;
           flex-direction: column;
-          gap: 1.5rem;
+          gap: var(--space-lg);
         }
 
-        .highlight-item {
+        .about__para {
+          color: var(--text-secondary);
+          font-size: 1.05rem;
+          line-height: 1.8;
+        }
+
+        .about__highlights {
           display: flex;
-          gap: 1rem;
+          flex-direction: column;
+          gap: var(--space-md);
+          margin-top: var(--space-lg);
+        }
+
+        .about__highlight {
+          display: flex;
+          gap: var(--space-md);
           align-items: flex-start;
-          padding: 1.25rem;
-          background: var(--bg-surface-light);
+          padding: var(--space-md) var(--space-lg);
+          background: var(--bg-surface);
+          border: 1px solid var(--border-subtle);
           border-radius: var(--radius-md);
-          border: 1px solid rgba(255, 255, 255, 0.05);
-          transition: var(--transition-fast);
+          transition: all var(--transition-default);
         }
 
-        .highlight-item:hover {
-          border-color: rgba(255, 255, 255, 0.1);
-          transform: translateX(5px);
+        .about__highlight:hover {
+          border-color: var(--border-default);
+          transform: translateX(4px);
         }
 
-        .highlight-icon {
-          font-size: 1.5rem;
+        .about__highlight-icon {
+          color: var(--accent-primary-light);
+          font-size: 0.75rem;
           flex-shrink: 0;
+          margin-top: 4px;
         }
 
-        .highlight-title {
+        .about__highlight-title {
           color: var(--text-primary);
-          font-size: 1rem;
-          margin-bottom: 0.25rem;
+          font-size: 0.95rem;
+          font-weight: 600;
+          margin-bottom: 4px;
         }
 
-        .highlight-desc {
+        .about__highlight-desc {
           color: var(--text-muted);
-          font-size: 0.9rem;
+          font-size: 0.875rem;
           line-height: 1.5;
         }
 
-        .about-journey {
-          background: var(--bg-surface-light);
+        /* Journey Timeline */
+        .about__journey {
+          background: var(--bg-surface);
+          border: 1px solid var(--border-subtle);
           border-radius: var(--radius-lg);
-          padding: 2rem;
-          border: 1px solid rgba(255, 255, 255, 0.05);
-          height: fit-content;
+          padding: var(--space-xl);
         }
 
-        .journey-title {
-          color: var(--neon-blue);
-          font-size: 1rem;
+        .about__journey-title {
+          color: var(--accent-primary-light);
+          font-size: 0.8rem;
           text-transform: uppercase;
-          letter-spacing: 2px;
-          margin-bottom: 2rem;
+          letter-spacing: 3px;
+          margin-bottom: var(--space-xl);
+          font-weight: 600;
         }
 
-        .journey-steps {
+        .about__timeline {
           display: flex;
           flex-direction: column;
-          gap: 1.25rem;
         }
 
-        .journey-step {
+        .about__milestone {
           display: flex;
+          gap: var(--space-md);
+          position: relative;
+        }
+
+        .about__milestone-marker {
+          display: flex;
+          flex-direction: column;
           align-items: center;
-          gap: 1.25rem;
-          padding: 0.75rem 1rem;
-          border-radius: var(--radius-sm);
-          transition: var(--transition-fast);
-          border-left: 2px solid rgba(255, 255, 255, 0.1);
+          flex-shrink: 0;
+          width: 20px;
         }
 
-        .journey-step:hover {
-          background: rgba(255, 255, 255, 0.03);
+        .about__milestone-dot {
+          width: 10px;
+          height: 10px;
+          border-radius: 50%;
+          background: var(--bg-hover);
+          border: 2px solid var(--text-muted);
+          flex-shrink: 0;
+          z-index: 1;
+          transition: all var(--transition-default);
         }
 
-        .journey-step.active {
-          border-left-color: var(--neon-blue);
-          background: rgba(0, 240, 255, 0.05);
+        .about__milestone--current .about__milestone-dot {
+          background: var(--accent-primary);
+          border-color: var(--accent-primary-light);
+          box-shadow: 0 0 12px var(--accent-primary-glow);
         }
 
-        .journey-year {
-          color: var(--neon-purple);
+        .about__milestone-line {
+          width: 1px;
+          flex: 1;
+          background: var(--border-default);
+          min-height: 20px;
+        }
+
+        .about__milestone-content {
+          padding-bottom: var(--space-xl);
+        }
+
+        .about__milestone:last-child .about__milestone-content {
+          padding-bottom: 0;
+        }
+
+        .about__milestone-year {
+          font-size: 0.75rem;
           font-weight: 700;
-          font-size: 0.9rem;
-          min-width: 45px;
+          color: var(--accent-secondary);
+          letter-spacing: 1px;
         }
 
-        .journey-step.active .journey-year {
-          color: var(--neon-blue);
+        .about__milestone--current .about__milestone-year {
+          color: var(--accent-primary-light);
         }
 
-        .journey-label {
-          color: var(--text-secondary);
+        .about__milestone-title {
           font-size: 0.95rem;
+          font-weight: 600;
+          color: var(--text-primary);
+          margin-top: 4px;
+          margin-bottom: 4px;
         }
 
-        .journey-step.active .journey-label {
-          color: var(--text-primary);
-          font-weight: 600;
+        .about__milestone-desc {
+          font-size: 0.85rem;
+          color: var(--text-muted);
+          line-height: 1.5;
         }
       `}</style>
     </section>

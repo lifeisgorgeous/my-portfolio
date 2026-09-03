@@ -1,180 +1,193 @@
-import React from 'react';
-import { greetings } from '../portfolio';
+import React, { useEffect, useRef } from 'react';
+import { heroData } from '../portfolio';
 
 export default function Hero() {
+  const sectionRef = useRef<HTMLElement>(null);
+
+  useEffect(() => {
+    const el = sectionRef.current;
+    if (!el) return;
+    requestAnimationFrame(() => {
+      el.classList.add('hero--visible');
+    });
+  }, []);
+
   return (
-    <section className="hero-section">
-      <div className="container">
-        <div className="hero-content animate-fade-in">
-          <p className="hero-greeting font-mono">Hello, I'm {greetings.name}</p>
-          <h1 className="hero-title">
-            <span className="text-gradient">Technical Product Manager</span> <br />
-            & Data Analytics Leader.
-          </h1>
-          <p className="hero-subtitle">
-            Building data-driven products at the intersection of analytics, empathy, and execution — impacting millions of users across OTT, MCN & Studio ecosystems.
-          </p>
-          <div className="hero-actions">
-            <a href="#experience" className="btn-primary">View My Impact</a>
-            {greetings.resumeLink && (
-              <a href={greetings.resumeLink} target="_blank" rel="noreferrer" className="btn-secondary">
-                View Resume
-              </a>
-            )}
-            <a href="mailto:solaimanhridoy@gmail.com" className="btn-secondary">
-              📩 Say Hello
+    <section id="hero" className="hero" ref={sectionRef}>
+      <div className="container hero__inner">
+        <div className="hero__content">
+          <p className="hero__eyebrow font-mono">{heroData.eyebrow}</p>
+          <h1 className="hero__title">{heroData.headline}</h1>
+          <p className="hero__subtitle">{heroData.subheadline}</p>
+          <div className="hero__actions">
+            <a href={heroData.primaryCTA.href} className="btn-primary">
+              {heroData.primaryCTA.label}
+              <svg width="16" height="16" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round"/>
+              </svg>
+            </a>
+            <a href={heroData.secondaryCTA.href} target="_blank" rel="noreferrer" className="btn-secondary">
+              {heroData.secondaryCTA.label}
             </a>
           </div>
-          <div className="hero-stats">
-            <div className="stat">
-              <span className="stat-number font-mono">4+</span>
-              <span className="stat-label">Years Experience</span>
-            </div>
-            <div className="stat">
-              <span className="stat-number font-mono">M+</span>
-              <span className="stat-label">Users Impacted</span>
-            </div>
-            <div className="stat">
-              <span className="stat-number font-mono">50%</span>
-              <span className="stat-label">Faster Decisions</span>
-            </div>
+          <p className="hero__credibility font-mono">{heroData.credibilityLine}</p>
+        </div>
+
+        {/* Decorative grid pattern */}
+        <div className="hero__decoration" aria-hidden="true">
+          <div className="hero__grid">
+            {Array.from({ length: 36 }).map((_, i) => (
+              <div key={i} className="hero__grid-dot" />
+            ))}
           </div>
         </div>
       </div>
 
       <style jsx>{`
-        .hero-section {
+        .hero {
           min-height: 100vh;
           display: flex;
           align-items: center;
+          padding-top: 80px;
           position: relative;
           overflow: hidden;
         }
-        
-        .hero-section::before {
-          content: '';
-          position: absolute;
-          top: -20%;
-          right: -10%;
-          width: 600px;
-          height: 600px;
-          background: radial-gradient(circle, var(--neon-purple-glow) 0%, transparent 70%);
-          z-index: -1;
-          filter: blur(60px);
+
+        .hero__inner {
+          display: flex;
+          align-items: center;
+          justify-content: space-between;
+          gap: var(--space-3xl);
+          position: relative;
+          z-index: 1;
         }
 
-        .hero-section::after {
-          content: '';
-          position: absolute;
-          bottom: -20%;
-          left: -10%;
-          width: 500px;
-          height: 500px;
-          background: radial-gradient(circle, var(--neon-blue-glow) 0%, transparent 70%);
-          z-index: -1;
-          filter: blur(60px);
+        .hero__content {
+          max-width: 720px;
+          opacity: 0;
+          transform: translateY(40px);
+          transition: all 0.8s var(--ease-out);
         }
 
-        .hero-content {
-          max-width: 800px;
+        .hero--visible .hero__content {
+          opacity: 1;
+          transform: translateY(0);
         }
 
-        .hero-greeting {
-          color: var(--neon-blue);
-          font-size: 1.1rem;
-          margin-bottom: 1rem;
-          text-transform: uppercase;
+        .hero__eyebrow {
+          color: var(--accent-primary-light);
+          font-size: 0.8rem;
+          font-weight: 600;
+          letter-spacing: 3px;
+          margin-bottom: var(--space-lg);
+        }
+
+        .hero__title {
+          font-size: clamp(2.75rem, 6vw, 4.25rem);
+          font-weight: 800;
+          line-height: 1.08;
+          letter-spacing: -0.04em;
+          color: var(--text-primary);
+          margin-bottom: var(--space-lg);
+        }
+
+        .hero__subtitle {
+          font-size: clamp(1.05rem, 1.8vw, 1.2rem);
+          color: var(--text-secondary);
+          line-height: 1.75;
+          margin-bottom: var(--space-2xl);
+          max-width: 600px;
+        }
+
+        .hero__actions {
+          display: flex;
+          gap: var(--space-md);
+          flex-wrap: wrap;
+          margin-bottom: var(--space-3xl);
+        }
+
+        .hero__credibility {
+          font-size: 0.8rem;
+          color: var(--text-muted);
           letter-spacing: 2px;
         }
 
-        .hero-title {
-          font-size: clamp(3rem, 6vw, 5.5rem);
-          line-height: 1.1;
-          margin-bottom: 1.5rem;
-          color: var(--text-primary);
+        .hero__decoration {
+          display: none;
         }
 
-        .hero-subtitle {
-          font-size: clamp(1.1rem, 2vw, 1.35rem);
-          color: var(--text-secondary);
-          margin-bottom: 2.5rem;
-          max-width: 650px;
-          line-height: 1.7;
+        @media (min-width: 1024px) {
+          .hero__decoration {
+            display: block;
+            position: relative;
+          }
         }
 
-        .hero-actions {
-          display: flex;
-          gap: 1.5rem;
-          flex-wrap: wrap;
-          margin-bottom: 4rem;
+        .hero__grid {
+          display: grid;
+          grid-template-columns: repeat(6, 1fr);
+          gap: 24px;
+          opacity: 0;
+          transition: opacity 1.2s var(--ease-out) 0.4s;
         }
 
-        .btn-primary, .btn-secondary {
-          padding: 1rem 2rem;
-          border-radius: var(--radius-md);
-          font-weight: 600;
-          font-family: var(--font-mono);
-          cursor: pointer;
-          transition: var(--transition-fast);
-          display: inline-flex;
-          align-items: center;
-          justify-content: center;
+        .hero--visible .hero__grid {
+          opacity: 1;
         }
 
-        .btn-primary {
-          background: var(--text-primary);
-          color: var(--bg-deep);
+        .hero__grid-dot {
+          width: 4px;
+          height: 4px;
+          border-radius: 50%;
+          background: var(--accent-primary);
+          opacity: 0.15;
+          transition: opacity 0.3s;
         }
 
-        .btn-primary:hover {
-          background: var(--neon-blue);
-          color: var(--bg-deep);
-          transform: translateY(-2px);
-          box-shadow: 0 10px 20px var(--neon-blue-glow);
+        .hero__grid-dot:nth-child(3n) {
+          opacity: 0.3;
         }
 
-        .btn-secondary {
-          background: transparent;
-          color: var(--text-primary);
-          border: 1px solid rgba(255, 255, 255, 0.2);
+        .hero__grid-dot:nth-child(7n) {
+          background: var(--accent-secondary);
+          opacity: 0.25;
         }
 
-        .btn-secondary:hover {
-          background: rgba(255, 255, 255, 0.05);
-          border-color: var(--text-primary);
+        /* Subtle ambient glow */
+        .hero::before {
+          content: '';
+          position: absolute;
+          top: -20%;
+          right: -15%;
+          width: 600px;
+          height: 600px;
+          background: radial-gradient(circle, var(--accent-primary-glow) 0%, transparent 70%);
+          filter: blur(80px);
+          z-index: 0;
+          pointer-events: none;
         }
 
-        .hero-stats {
-          display: flex;
-          gap: 3rem;
-          flex-wrap: wrap;
-        }
-
-        .stat {
-          display: flex;
-          flex-direction: column;
-          gap: 0.25rem;
-        }
-
-        .stat-number {
-          font-size: 2rem;
-          font-weight: 700;
-          background: linear-gradient(135deg, var(--neon-blue), var(--neon-purple));
-          -webkit-background-clip: text;
-          -webkit-text-fill-color: transparent;
-          background-clip: text;
-        }
-
-        .stat-label {
-          font-size: 0.85rem;
-          color: var(--text-muted);
-          text-transform: uppercase;
-          letter-spacing: 1px;
+        .hero::after {
+          content: '';
+          position: absolute;
+          bottom: -10%;
+          left: -10%;
+          width: 400px;
+          height: 400px;
+          background: radial-gradient(circle, var(--accent-secondary-glow) 0%, transparent 70%);
+          filter: blur(80px);
+          z-index: 0;
+          pointer-events: none;
         }
 
         @media (max-width: 480px) {
-          .hero-stats {
-            gap: 2rem;
+          .hero__actions {
+            flex-direction: column;
+          }
+          .hero__actions :global(.btn-primary),
+          .hero__actions :global(.btn-secondary) {
+            width: 100%;
+            justify-content: center;
           }
         }
       `}</style>
