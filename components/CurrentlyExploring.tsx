@@ -8,7 +8,9 @@ export default function CurrentlyExploring() {
     const el = sectionRef.current;
     if (!el) return;
     const observer = new IntersectionObserver(
-      ([entry]) => { if (entry.isIntersecting) el.classList.add('visible'); },
+      ([entry]) => {
+        if (entry.isIntersecting) el.classList.add('visible');
+      },
       { threshold: 0.2 }
     );
     observer.observe(el);

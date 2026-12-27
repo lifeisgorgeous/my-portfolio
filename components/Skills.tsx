@@ -8,7 +8,9 @@ export default function Skills() {
     const el = sectionRef.current;
     if (!el) return;
     const observer = new IntersectionObserver(
-      ([entry]) => { if (entry.isIntersecting) el.classList.add('visible'); },
+      ([entry]) => {
+        if (entry.isIntersecting) el.classList.add('visible');
+      },
       { threshold: 0.1 }
     );
     observer.observe(el);
@@ -24,10 +26,14 @@ export default function Skills() {
         <div className="skills__grid">
           {skillGroups.map((group, i) => (
             <div className="skills__group" key={i}>
-              <h3 className="skills__group-title font-mono">{group.category}</h3>
+              <h3 className="skills__group-title font-mono">
+                {group.category}
+              </h3>
               <div className="skills__chips">
                 {group.skills.map((skill, j) => (
-                  <span className="skills__chip" key={j}>{skill}</span>
+                  <span className="skills__chip" key={j}>
+                    {skill}
+                  </span>
                 ))}
               </div>
             </div>

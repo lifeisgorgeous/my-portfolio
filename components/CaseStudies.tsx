@@ -9,7 +9,9 @@ export default function CaseStudies() {
     const el = sectionRef.current;
     if (!el) return;
     const observer = new IntersectionObserver(
-      ([entry]) => { if (entry.isIntersecting) el.classList.add('visible'); },
+      ([entry]) => {
+        if (entry.isIntersecting) el.classList.add('visible');
+      },
       { threshold: 0.05 }
     );
     observer.observe(el);
@@ -17,30 +19,54 @@ export default function CaseStudies() {
   }, []);
 
   return (
-    <section id="case-studies" className="cases section reveal" ref={sectionRef}>
+    <section
+      id="case-studies"
+      className="cases section reveal"
+      ref={sectionRef}
+    >
       <div className="container">
         <span className="section-label">Selected Work</span>
-        <h2 className="section-title">Problems I've helped turn into systems.</h2>
-        <p className="section-subtitle">A few problems I've helped turn into systems, products and measurable outcomes.</p>
+        <h2 className="section-title">
+          Problems I've helped turn into systems.
+        </h2>
+        <p className="section-subtitle">
+          A few problems I've helped turn into systems, products and measurable
+          outcomes.
+        </p>
 
         <div className="cases__grid">
           {caseStudies.map((cs) => (
-            <article className={`cases__card ${expandedId === cs.id ? 'cases__card--expanded' : ''}`} key={cs.id}>
+            <article
+              className={`cases__card ${
+                expandedId === cs.id ? 'cases__card--expanded' : ''
+              }`}
+              key={cs.id}
+            >
               <button
                 className="cases__card-header"
-                onClick={() => setExpandedId(expandedId === cs.id ? null : cs.id)}
+                onClick={() =>
+                  setExpandedId(expandedId === cs.id ? null : cs.id)
+                }
                 aria-expanded={expandedId === cs.id}
               >
                 <div className="cases__card-top">
                   <span className="cases__number font-mono">{cs.number}</span>
-                  <span className="cases__category font-mono">{cs.category}</span>
+                  <span className="cases__category font-mono">
+                    {cs.category}
+                  </span>
                 </div>
                 <h3 className="cases__title">{cs.title}</h3>
-                <p className="cases__problem-preview">{cs.problem.substring(0, 120)}...</p>
+                <p className="cases__problem-preview">
+                  {cs.problem.substring(0, 120)}...
+                </p>
                 {cs.impactMetric && (
                   <div className="cases__impact-badge">
-                    <span className="cases__impact-value font-mono">{cs.impactMetric.value}</span>
-                    <span className="cases__impact-label">{cs.impactMetric.label}</span>
+                    <span className="cases__impact-value font-mono">
+                      {cs.impactMetric.value}
+                    </span>
+                    <span className="cases__impact-label">
+                      {cs.impactMetric.label}
+                    </span>
                   </div>
                 )}
                 <span className="cases__expand font-mono">
@@ -48,7 +74,11 @@ export default function CaseStudies() {
                 </span>
               </button>
 
-              <div className={`cases__detail ${expandedId === cs.id ? 'cases__detail--open' : ''}`}>
+              <div
+                className={`cases__detail ${
+                  expandedId === cs.id ? 'cases__detail--open' : ''
+                }`}
+              >
                 <div className="cases__detail-inner">
                   <div className="cases__detail-section">
                     <h4 className="cases__detail-heading">The Problem</h4>
@@ -71,10 +101,14 @@ export default function CaseStudies() {
                     </ol>
                   </div>
                   <div className="cases__detail-section">
-                    <h4 className="cases__detail-heading">Tools & Technology</h4>
+                    <h4 className="cases__detail-heading">
+                      Tools & Technology
+                    </h4>
                     <div className="cases__tools">
                       {cs.tools.map((tool, i) => (
-                        <span key={i} className="cases__tool font-mono">{tool}</span>
+                        <span key={i} className="cases__tool font-mono">
+                          {tool}
+                        </span>
                       ))}
                     </div>
                   </div>

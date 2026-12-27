@@ -10,7 +10,7 @@ export default function Navbar() {
     const handleScroll = () => {
       setScrolled(window.scrollY > 40);
 
-      const sections = navItems.map(item => item.href.replace('#', ''));
+      const sections = navItems.map((item) => item.href.replace('#', ''));
       let current = '';
       for (const id of sections) {
         const el = document.getElementById(id);
@@ -32,10 +32,15 @@ export default function Navbar() {
     } else {
       document.body.style.overflow = '';
     }
-    return () => { document.body.style.overflow = ''; };
+    return () => {
+      document.body.style.overflow = '';
+    };
   }, [mobileOpen]);
 
-  const handleNavClick = (e: React.MouseEvent<HTMLAnchorElement>, href: string) => {
+  const handleNavClick = (
+    e: React.MouseEvent<HTMLAnchorElement>,
+    href: string
+  ) => {
     e.preventDefault();
     setMobileOpen(false);
     const el = document.querySelector(href);
@@ -44,9 +49,17 @@ export default function Navbar() {
 
   return (
     <>
-      <nav className={`navbar ${scrolled ? 'navbar--scrolled' : ''}`} role="navigation" aria-label="Main navigation">
+      <nav
+        className={`navbar ${scrolled ? 'navbar--scrolled' : ''}`}
+        role="navigation"
+        aria-label="Main navigation"
+      >
         <div className="navbar__inner container">
-          <a href="#hero" className="navbar__logo font-mono" onClick={(e) => handleNavClick(e, '#hero')}>
+          <a
+            href="#hero"
+            className="navbar__logo font-mono"
+            onClick={(e) => handleNavClick(e, '#hero')}
+          >
             SH<span className="navbar__logo-dot">.</span>
           </a>
 
@@ -55,7 +68,11 @@ export default function Navbar() {
               <a
                 key={item.href}
                 href={item.href}
-                className={`navbar__link ${activeSection === item.href.replace('#', '') ? 'navbar__link--active' : ''}`}
+                className={`navbar__link ${
+                  activeSection === item.href.replace('#', '')
+                    ? 'navbar__link--active'
+                    : ''
+                }`}
                 onClick={(e) => handleNavClick(e, item.href)}
               >
                 {item.label}
@@ -63,12 +80,18 @@ export default function Navbar() {
             ))}
           </div>
 
-          <a href="#contact" className="navbar__cta btn-ghost" onClick={(e) => handleNavClick(e, '#contact')}>
+          <a
+            href="#contact"
+            className="navbar__cta btn-ghost"
+            onClick={(e) => handleNavClick(e, '#contact')}
+          >
             Let's Connect
           </a>
 
           <button
-            className={`navbar__hamburger ${mobileOpen ? 'navbar__hamburger--open' : ''}`}
+            className={`navbar__hamburger ${
+              mobileOpen ? 'navbar__hamburger--open' : ''
+            }`}
             onClick={() => setMobileOpen(!mobileOpen)}
             aria-label={mobileOpen ? 'Close menu' : 'Open menu'}
             aria-expanded={mobileOpen}
@@ -94,7 +117,12 @@ export default function Navbar() {
               {item.label}
             </a>
           ))}
-          <a href="#contact" className="btn-primary" style={{ marginTop: '2rem' }} onClick={(e) => handleNavClick(e, '#contact')}>
+          <a
+            href="#contact"
+            className="btn-primary"
+            style={{ marginTop: '2rem' }}
+            onClick={(e) => handleNavClick(e, '#contact')}
+          >
             Let's Connect
           </a>
         </div>

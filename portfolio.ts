@@ -107,9 +107,9 @@ export const impactMetrics: ImpactMetricType[] = [
 export const aboutData: AboutDataType = {
   title: 'Product thinker. Data practitioner. Technical problem solver.',
   narrative: [
-    "I started my career in Computer Science, writing code, building full-stack applications, and learning how software systems work from the inside. That technical background shaped how I think about products: structurally, realistically, and with a clear focus on what can actually be built.",
-    "I then moved into data analytics at Bongo. Over three years, I focused on turning raw platform data into actionable insights by automating reporting pipelines, building dashboards for revenue and content performance, and working directly with leadership to translate numbers into business strategy across our OTT, MCN, and Studio ecosystems.",
-    "That experience led naturally into product. Today, as a Technical Product Manager, I work where data meets product decisions. I write PRDs, facilitate sprint planning with engineering, drive cross-functional alignment, and make sure we are building the right things, not just building things right. Across every role, the goal has remained consistent: understand the problem clearly, ground the solution in data, and collaborate with teams to ship features that deliver real outcomes.",
+    'I started my career in Computer Science, writing code, building full-stack applications, and learning how software systems work from the inside. That technical background shaped how I think about products: structurally, realistically, and with a clear focus on what can actually be built.',
+    'I then moved into data analytics at Bongo. Over three years, I focused on turning raw platform data into actionable insights by automating reporting pipelines, building dashboards for revenue and content performance, and working directly with leadership to translate numbers into business strategy across our OTT, MCN, and Studio ecosystems.',
+    'That experience led naturally into product. Today, as a Technical Product Manager, I work where data meets product decisions. I write PRDs, facilitate sprint planning with engineering, drive cross-functional alignment, and make sure we are building the right things, not just building things right. Across every role, the goal has remained consistent: understand the problem clearly, ground the solution in data, and collaborate with teams to ship features that deliver real outcomes.',
   ],
   highlights: [
     {
@@ -294,10 +294,20 @@ export const caseStudies: CaseStudyType[] = [
       'Created standardized report templates to ensure consistency',
       'Rolled out automation incrementally, training team members on the new system',
     ],
-    tools: ['Python', 'R', 'SQL', 'Looker Studio', 'Google Sheets API', 'PostgreSQL'],
+    tools: [
+      'Python',
+      'R',
+      'SQL',
+      'Looker Studio',
+      'Google Sheets API',
+      'PostgreSQL',
+    ],
     outcome:
       'Reduced manual reporting effort by 40–50%, saving the team approximately 20 hours per week. Dashboards became available 24/7 with real-time data, enabling faster stakeholder decisions.',
-    impactMetric: { value: '40–50%', label: 'Reduction in manual reporting effort' },
+    impactMetric: {
+      value: '40–50%',
+      label: 'Reduction in manual reporting effort',
+    },
     lessons: [
       'Automation is most effective when you standardize the process before automating it.',
       'Stakeholder buy-in comes from showing time savings in the first week, not promising them.',
@@ -310,7 +320,7 @@ export const caseStudies: CaseStudyType[] = [
     title: 'Content ID Standardization',
     category: 'Data Product · Platform · Standardization',
     problem:
-      'Content across Bongo\'s platforms (OTT, YouTube, Facebook) lacked a unified identification system. The same piece of content had different IDs on different platforms, making cross-platform analytics unreliable.',
+      "Content across Bongo's platforms (OTT, YouTube, Facebook) lacked a unified identification system. The same piece of content had different IDs on different platforms, making cross-platform analytics unreliable.",
     context:
       'Without standardized Content IDs, teams could not accurately track content performance across platforms, leading to fragmented insights and conflicting reports to stakeholders.',
     role: 'Proposed the Content ID standardization project, designed the matching logic, coordinated with engineering and content teams, and drove 100% stakeholder adoption.',
@@ -347,7 +357,14 @@ export const caseStudies: CaseStudyType[] = [
       'Created data-backed prioritization frameworks for feature decisions',
       'Monitored feature rollout metrics to validate product decisions',
     ],
-    tools: ['Jira', 'Confluence', 'SQL', 'Looker Studio', 'Google Analytics 4', 'Figma'],
+    tools: [
+      'Jira',
+      'Confluence',
+      'SQL',
+      'Looker Studio',
+      'Google Analytics 4',
+      'Figma',
+    ],
     outcome:
       'Improved feature-to-user alignment and delivery time by 25%. Team velocity increased by 35% through structured grooming and planning processes.',
     impactMetric: { value: '25%', label: 'Faster feature delivery' },
@@ -374,7 +391,13 @@ export const caseStudies: CaseStudyType[] = [
       'Tested across devices and browsers before deployment',
       'Deployed before the required press/event deadline',
     ],
-    tools: ['Figma', 'Claude Code', 'Prompt Engineering', 'HTML/CSS/JS', 'Vercel'],
+    tools: [
+      'Figma',
+      'Claude Code',
+      'Prompt Engineering',
+      'HTML/CSS/JS',
+      'Vercel',
+    ],
     outcome:
       'Delivered a complete, responsive promotional website in approximately 3 hours, well before the event deadline, demonstrating the viability of AI-assisted product execution for rapid prototyping and deployment.',
     impactMetric: { value: '~3hrs', label: 'Design to deployment' },
@@ -400,7 +423,14 @@ export const caseStudies: CaseStudyType[] = [
       'Built visualization dashboards to make segments interpretable for non-technical stakeholders',
       'Presented findings with specific content and marketing recommendations for each segment',
     ],
-    tools: ['Python', 'R', 'SQL', 'Tableau', 'Looker Studio', 'Google Analytics'],
+    tools: [
+      'Python',
+      'R',
+      'SQL',
+      'Tableau',
+      'Looker Studio',
+      'Google Analytics',
+    ],
     outcome:
       'Delivered actionable user segments that informed content strategy and marketing campaigns. Cohort analysis provided ongoing visibility into user retention and engagement patterns across platforms.',
     impactMetric: { value: 'Multi-platform', label: 'Segmentation framework' },
@@ -559,9 +589,21 @@ export const contactData: ContactDataType = {
   supporting:
     "Whether you're building a product, working with complex data, or exploring what AI can make possible, I'd love to connect.",
   links: [
-    { label: 'Email Me', href: 'mailto:solaimanhridoy@gmail.com', icon: 'email' },
-    { label: 'LinkedIn', href: 'https://www.linkedin.com/in/solaimanhridoy/', icon: 'linkedin' },
-    { label: 'GitHub', href: 'https://github.com/solaimanhridoy', icon: 'github' },
+    {
+      label: 'Email Me',
+      href: 'mailto:solaimanhridoy@gmail.com',
+      icon: 'email',
+    },
+    {
+      label: 'LinkedIn',
+      href: 'https://www.linkedin.com/in/solaimanhridoy/',
+      icon: 'linkedin',
+    },
+    {
+      label: 'GitHub',
+      href: 'https://github.com/solaimanhridoy',
+      icon: 'github',
+    },
   ],
 };
 

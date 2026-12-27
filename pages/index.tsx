@@ -10,7 +10,9 @@ const Experience = dynamic(() => import('../components/Experience'));
 const CaseStudies = dynamic(() => import('../components/CaseStudies'));
 const Skills = dynamic(() => import('../components/Skills'));
 const Certifications = dynamic(() => import('../components/Certifications'));
-const CurrentlyExploring = dynamic(() => import('../components/CurrentlyExploring'));
+const CurrentlyExploring = dynamic(
+  () => import('../components/CurrentlyExploring')
+);
 const WritingInsights = dynamic(() => import('../components/WritingInsights'));
 const Personality = dynamic(() => import('../components/Personality'));
 const ContactCTA = dynamic(() => import('../components/ContactCTA'));

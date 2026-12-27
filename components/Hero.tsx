@@ -22,19 +22,41 @@ export default function Hero() {
           <div className="hero__actions">
             <a href={heroData.primaryCTA.href} className="btn-primary">
               {heroData.primaryCTA.label}
-              <svg width="16" height="16" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg">
-                <path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round"/>
+              <svg
+                width="16"
+                height="16"
+                viewBox="0 0 16 16"
+                fill="none"
+                xmlns="http://www.w3.org/2000/svg"
+              >
+                <path
+                  d="M3 8h10M9 4l4 4-4 4"
+                  stroke="currentColor"
+                  strokeWidth="1.5"
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                />
               </svg>
             </a>
-            <a href={heroData.secondaryCTA.href} target="_blank" rel="noreferrer" className="btn-secondary">
+            <a
+              href={heroData.secondaryCTA.href}
+              target="_blank"
+              rel="noreferrer"
+              className="btn-secondary"
+            >
               {heroData.secondaryCTA.label}
             </a>
           </div>
-          <p className="hero__credibility font-mono">{heroData.credibilityLine}</p>
+          <p className="hero__credibility font-mono">
+            {heroData.credibilityLine}
+          </p>
         </div>
 
         {/* Circular Professional Portrait */}
-        <div className="hero__portrait-container" aria-label="Solaiman Hridoy portrait">
+        <div
+          className="hero__portrait-container"
+          aria-label="Solaiman Hridoy portrait"
+        >
           {/* Subtle data-inspired orbital elements */}
           <div className="hero__orbit hero__orbit--outer" aria-hidden="true">
             <span className="hero__node hero__node--1"></span>
@@ -83,7 +105,8 @@ export default function Hero() {
           flex: 1 1 55%;
           opacity: 0;
           transform: translateY(30px);
-          transition: opacity 0.8s var(--ease-out), transform 0.8s var(--ease-out);
+          transition: opacity 0.8s var(--ease-out),
+            transform 0.8s var(--ease-out);
         }
 
         .hero--visible .hero__content {
@@ -138,7 +161,8 @@ export default function Hero() {
           justify-content: center;
           opacity: 0;
           transform: translateY(30px);
-          transition: opacity 0.8s var(--ease-out) 0.15s, transform 0.8s var(--ease-out) 0.15s;
+          transition: opacity 0.8s var(--ease-out) 0.15s,
+            transform 0.8s var(--ease-out) 0.15s;
         }
 
         .hero--visible .hero__portrait-container {
@@ -153,8 +177,7 @@ export default function Hero() {
           border-radius: 50%;
           overflow: hidden;
           border: 1.5px solid rgba(255, 255, 255, 0.12);
-          box-shadow:
-            0 16px 40px -10px rgba(0, 0, 0, 0.6),
+          box-shadow: 0 16px 40px -10px rgba(0, 0, 0, 0.6),
             0 0 0 1px rgba(255, 255, 255, 0.05);
           background: var(--bg-surface);
           z-index: 2;
@@ -232,7 +255,11 @@ export default function Hero() {
           right: -10%;
           width: 550px;
           height: 550px;
-          background: radial-gradient(circle, var(--accent-primary-glow) 0%, transparent 70%);
+          background: radial-gradient(
+            circle,
+            var(--accent-primary-glow) 0%,
+            transparent 70%
+          );
           filter: blur(90px);
           z-index: 0;
           pointer-events: none;
@@ -245,7 +272,11 @@ export default function Hero() {
           left: -10%;
           width: 380px;
           height: 380px;
-          background: radial-gradient(circle, var(--accent-secondary-glow) 0%, transparent 70%);
+          background: radial-gradient(
+            circle,
+            var(--accent-secondary-glow) 0%,
+            transparent 70%
+          );
           filter: blur(90px);
           z-index: 0;
           pointer-events: none;
