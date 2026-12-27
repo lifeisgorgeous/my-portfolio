@@ -4,3 +4,4 @@ public/lottie/
 ./dist
 styles/argon-design-system-react.css
 styles/vendor/**/*.css
+.claude/skills

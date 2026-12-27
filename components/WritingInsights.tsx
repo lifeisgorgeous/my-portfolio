@@ -1,110 +1,38 @@
-import React, { useEffect, useRef } from 'react';
-import { writingCategories } from '../portfolio';
+import { articles } from '../portfolio';
 
+// Hidden until portfolio.ts has at least one article.
 export default function WritingInsights() {
-  const sectionRef = useRef<HTMLElement>(null);
-
-  useEffect(() => {
-    const el = sectionRef.current;
-    if (!el) return;
-    const observer = new IntersectionObserver(
-      ([entry]) => {
-        if (entry.isIntersecting) el.classList.add('visible');
-      },
-      { threshold: 0.2 }
-    );
-    observer.observe(el);
-    return () => observer.disconnect();
-  }, []);
+  if (articles.length === 0) return null;
 
   return (
-    <section className="writing section reveal" ref={sectionRef}>
+    <section id="writing" className="section">
       <div className="container">
-        <span className="section-label">Writing & Insights</span>
-        <h2 className="section-title">
-          Notes from the intersection of Product, Data & AI.
-        </h2>
-        <p className="section-subtitle">
-          Thoughts on product management, data analytics, and building at the
-          intersection of technology and business. Coming soon.
-        </p>
-
-        <div className="writing__categories">
-          {writingCategories.map((cat, i) => (
-            <span className="writing__category font-mono" key={i}>
-              {cat.label}
-            </span>
+        <h2 className="section-title">Writing</h2>
+        <ul>
+          {articles.map((article) => (
+            <li key={article.href}>
+              <a href={article.href}>{article.title}</a>
+              {article.date && <span>{article.date}</span>}
+            </li>
           ))}
-        </div>
-
-        <div className="writing__placeholder">
-          <div className="writing__placeholder-icon">
-            <svg
-              width="32"
-              height="32"
-              viewBox="0 0 24 24"
-              fill="none"
-              stroke="currentColor"
-              strokeWidth="1"
-              strokeLinecap="round"
-              strokeLinejoin="round"
-            >
-              <path d="M17 3a2.828 2.828 0 1 1 4 4L7.5 20.5 2 22l1.5-5.5L17 3z"></path>
-            </svg>
-          </div>
-          <p className="writing__placeholder-text">
-            Articles and insights are on the way.
-            <br />
-            Stay tuned.
-          </p>
-        </div>
+        </ul>
       </div>
 
       <style jsx>{`
-        .writing {
-          background: var(--bg-surface);
-        }
-
-        .writing__categories {
+        li {
           display: flex;
           flex-wrap: wrap;
-          gap: var(--space-sm);
-          margin-top: var(--space-xl);
-          margin-bottom: var(--space-2xl);
+          justify-content: space-between;
+          gap: 4px 24px;
+          padding-block: 14px;
+          border-top: 1px solid var(--line);
         }
-
-        .writing__category {
-          font-size: 0.75rem;
-          font-weight: 600;
-          padding: 6px 14px;
-          border: 1px solid var(--border-subtle);
-          border-radius: var(--radius-full);
-          color: var(--text-muted);
-          text-transform: uppercase;
-          letter-spacing: 1px;
+        a {
+          font-size: 1.2rem;
+          font-weight: 700;
         }
-
-        .writing__placeholder {
-          display: flex;
-          flex-direction: column;
-          align-items: center;
-          justify-content: center;
-          padding: var(--space-3xl) var(--space-xl);
-          background: var(--bg-deep);
-          border: 1px dashed var(--border-subtle);
-          border-radius: var(--radius-lg);
-          text-align: center;
-        }
-
-        .writing__placeholder-icon {
-          color: var(--text-subtle);
-          margin-bottom: var(--space-md);
-        }
-
-        .writing__placeholder-text {
-          font-size: 0.9rem;
-          color: var(--text-muted);
-          line-height: 1.6;
+        span {
+          color: var(--dim);
         }
       `}</style>
     </section>

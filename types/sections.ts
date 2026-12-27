@@ -22,71 +22,51 @@ export type GreetingsType = {
 };
 
 export type HeroDataType = {
-  eyebrow: string;
   headline: string;
-  subheadline: string;
+  intro: string;
   primaryCTA: { label: string; href: string };
   secondaryCTA: { label: string; href: string };
-  credibilityLine: string;
 };
 
-// ── Impact Metrics ──
-export type ImpactMetricType = {
-  value: string;
-  suffix?: string;
-  label: string;
-};
-
-// ── About ──
-export type AboutDataType = {
-  title: string;
-  narrative: string[];
-  highlights: {
-    icon: string;
-    title: string;
-    desc: string;
-  }[];
-};
-
-// ── Journey ──
-export type JourneyMilestoneType = {
-  year: string;
-  title: string;
-  description: string;
-  isCurrent?: boolean;
+export type IdMergeType = {
+  before: { platform: string; id: string }[];
+  after: string;
+  caption: string;
 };
 
 // ── How I Work ──
 export type ProcessStepType = {
-  number: string;
   title: string;
   description: string;
 };
 
-// ── Experience ──
+// ── Career ──
+export type CareerDataType = {
+  title: string;
+  intro: string[];
+};
+
 export type ExperienceType = {
   role: string;
   company: string;
-  companyLogo: string;
   date: string;
-  desc: string;
-  descBullets?: string[];
-  isFeatured?: boolean;
+  start: string; // 'YYYY-MM'
+  end?: string; // 'YYYY-MM', left out for the current role
+  descBullets: string[];
 };
 
 // ── Case Studies ──
 export type CaseStudyType = {
   id: string;
-  number: string;
   title: string;
-  category: string;
+  summary: string;
   problem: string;
   context: string;
   role: string;
   approach: string[];
   tools: string[];
   outcome: string;
-  impactMetric?: { value: string; label: string };
+  impactMetric: { value: string; label: string };
   lessons: string[];
 };
 
@@ -153,11 +133,6 @@ export type FeedbackType = {
   feedback: string;
 };
 
-// ── Exploring ──
-export type ExploringItemType = {
-  label: string;
-};
-
 // ── Contact ──
 export type ContactDataType = {
   headline: string;
@@ -176,6 +151,8 @@ export type PersonalitySectionType = {
 };
 
 // ── Writing ──
-export type WritingCategoryType = {
-  label: string;
+export type ArticleType = {
+  title: string;
+  href: string;
+  date?: string;
 };
