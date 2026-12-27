@@ -13,7 +13,7 @@
   --bg-hover: #27272a;
 
   /* Accent Colors */
-  --accent-primary: #6366f1;
+  --accent-primary: #5b5eea;
   --accent-primary-light: #818cf8;
   --accent-secondary: #a78bfa;
   --accent-warm: #f59e0b;
@@ -24,8 +24,8 @@
   /* Text */
   --text-primary: #fafafa;
   --text-secondary: #a1a1aa;
-  --text-muted: #71717a;
-  --text-subtle: #52525b;
+  --text-muted: #8f8f99;
+  --text-subtle: #8f8f99;
 
   /* Borders */
   --border-subtle: rgba(255, 255, 255, 0.06);
@@ -115,6 +115,10 @@ body {
 ::selection {
   background: var(--accent-primary);
   color: var(--text-primary);
+}
+
+button {
+  font-family: inherit;
 }
 
 img {

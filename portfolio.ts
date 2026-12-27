@@ -15,6 +15,7 @@ import {
   ContactDataType,
   PersonalitySectionType,
   WritingCategoryType,
+  ArticleType,
 } from './types/sections';
 
 // ═══════════════════════════════════════════════
@@ -49,9 +50,9 @@ export const openSource = {
 
 export const navItems = [
   { label: 'Home', href: '#hero' },
+  { label: 'Case Studies', href: '#case-studies' },
   { label: 'About', href: '#about' },
   { label: 'Experience', href: '#experience' },
-  { label: 'Case Studies', href: '#case-studies' },
   { label: 'Skills', href: '#skills' },
   { label: 'Contact', href: '#contact' },
 ];
@@ -229,7 +230,7 @@ export const experience: ExperienceType[] = [
     date: 'Feb 2023 – Apr 2025',
     desc: 'Data Analytics · SQL · Python · R · Dashboards · Google Analytics · Looker Studio · Tableau · Web Analytics',
     descBullets: [
-      'Automated monthly and weekly content reports and dashboards, reducing reporting time by 50% and saving the team 20 hours per week.',
+      'Automated monthly and weekly content reports and dashboards, reducing reporting time by 40% and saving the team 20 hours per week.',
       'Generated comprehensive reports summarizing campaign data and key insights using SQL query, leading to a 25% increase in campaign optimization efficiency and a 15% boost in client satisfaction.',
       'Utilized Python programming and R script for data automation, resulting in a 30% reduction in manual workload and increased report accuracy.',
       'Conducted in-depth web analytics and leveraged Google Analytics to drive a 15% increase in website traffic, leading to a 10% rise in online sales conversions.',
@@ -303,9 +304,9 @@ export const caseStudies: CaseStudyType[] = [
       'PostgreSQL',
     ],
     outcome:
-      'Reduced manual reporting effort by 40–50%, saving the team approximately 20 hours per week. Dashboards became available 24/7 with real-time data, enabling faster stakeholder decisions.',
+      'Reduced manual reporting effort by 40%, saving the team approximately 20 hours per week. Dashboards became available 24/7 with real-time data, enabling faster stakeholder decisions.',
     impactMetric: {
-      value: '40–50%',
+      value: '40%',
       label: 'Reduction in manual reporting effort',
     },
     lessons: [
@@ -562,6 +563,10 @@ export const exploringItems: ExploringItemType[] = [
 // ═══════════════════════════════════════════════
 // WRITING CATEGORIES
 // ═══════════════════════════════════════════════
+
+// The Writing section stays hidden until this list has an article, e.g.
+// { title: 'My first post', href: 'https://…', date: 'Jan 2027' }
+export const articles: ArticleType[] = [];
 
 export const writingCategories: WritingCategoryType[] = [
   { label: 'Product Management' },

@@ -68,7 +68,7 @@ export default function Hero() {
 
           <div className="hero__portrait-frame">
             <img
-              src="/img/solaiman-hridoy.png"
+              src="/img/solaiman-hridoy.webp"
               alt="Solaiman Hridoy, Technical Product Manager"
               className="hero__portrait-img"
               width="640"

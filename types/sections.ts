@@ -179,3 +179,9 @@ export type PersonalitySectionType = {
 export type WritingCategoryType = {
   label: string;
 };
+
+export type ArticleType = {
+  title: string;
+  href: string;
+  date?: string;
+};

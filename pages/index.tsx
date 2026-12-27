@@ -25,11 +25,11 @@ export default function Home() {
       <Navbar />
       <main>
         <Hero />
+        <CaseStudies />
         <ImpactMetrics />
         <About />
         <HowIWork />
         <Experience />
-        <CaseStudies />
         <Skills />
         <Certifications />
         <CurrentlyExploring />

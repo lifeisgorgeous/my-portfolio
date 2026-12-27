@@ -1,5 +1,5 @@
 import React, { useEffect, useRef } from 'react';
-import { writingCategories } from '../portfolio';
+import { articles, writingCategories } from '../portfolio';
 
 export default function WritingInsights() {
   const sectionRef = useRef<HTMLElement>(null);
@@ -17,6 +17,8 @@ export default function WritingInsights() {
     return () => observer.disconnect();
   }, []);
 
+  if (articles.length === 0) return null;
+
   return (
     <section className="writing section reveal" ref={sectionRef}>
       <div className="container">
@@ -26,7 +28,7 @@ export default function WritingInsights() {
         </h2>
         <p className="section-subtitle">
           Thoughts on product management, data analytics, and building at the
-          intersection of technology and business. Coming soon.
+          intersection of technology and business.
         </p>
 
         <div className="writing__categories">
@@ -37,27 +39,14 @@ export default function WritingInsights() {
           ))}
         </div>
 
-        <div className="writing__placeholder">
-          <div className="writing__placeholder-icon">
-            <svg
-              width="32"
-              height="32"
-              viewBox="0 0 24 24"
-              fill="none"
-              stroke="currentColor"
-              strokeWidth="1"
-              strokeLinecap="round"
-              strokeLinejoin="round"
-            >
-              <path d="M17 3a2.828 2.828 0 1 1 4 4L7.5 20.5 2 22l1.5-5.5L17 3z"></path>
-            </svg>
-          </div>
-          <p className="writing__placeholder-text">
-            Articles and insights are on the way.
-            <br />
-            Stay tuned.
-          </p>
-        </div>
+        <ul className="writing__articles">
+          {articles.map((article) => (
+            <li key={article.href}>
+              <a href={article.href}>{article.title}</a>
+              {article.date && <span> {article.date}</span>}
+            </li>
+          ))}
+        </ul>
       </div>
 
       <style jsx>{`
@@ -84,27 +73,9 @@ export default function WritingInsights() {
           letter-spacing: 1px;
         }
 
-        .writing__placeholder {
-          display: flex;
-          flex-direction: column;
-          align-items: center;
-          justify-content: center;
-          padding: var(--space-3xl) var(--space-xl);
-          background: var(--bg-deep);
-          border: 1px dashed var(--border-subtle);
-          border-radius: var(--radius-lg);
-          text-align: center;
-        }
-
-        .writing__placeholder-icon {
-          color: var(--text-subtle);
-          margin-bottom: var(--space-md);
-        }
-
-        .writing__placeholder-text {
-          font-size: 0.9rem;
-          color: var(--text-muted);
-          line-height: 1.6;
+        .writing__articles {
+          margin-top: var(--space-xl);
+          list-style: none;
         }
       `}</style>
     </section>
