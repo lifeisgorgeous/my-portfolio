@@ -9,15 +9,17 @@ export default function Experience() {
     const el = sectionRef.current;
     if (!el) return;
     const observer = new IntersectionObserver(
-      ([entry]) => { if (entry.isIntersecting) el.classList.add('visible'); },
+      ([entry]) => {
+        if (entry.isIntersecting) el.classList.add('visible');
+      },
       { threshold: 0.05 }
     );
     observer.observe(el);
     return () => observer.disconnect();
   }, []);
 
-  const featuredRole = experience.find(e => e.isFeatured);
-  const otherRoles = experience.filter(e => !e.isFeatured);
+  const featuredRole = experience.find((e) => e.isFeatured);
+  const otherRoles = experience.filter((e) => !e.isFeatured);
 
   return (
     <section id="experience" className="exp section reveal" ref={sectionRef}>
@@ -41,9 +43,7 @@ export default function Experience() {
                 <li key={i}>{bullet}</li>
               ))}
             </ul>
-            <div className="exp__skills font-mono">
-              {featuredRole.desc}
-            </div>
+            <div className="exp__skills font-mono">{featuredRole.desc}</div>
           </div>
         )}
 
@@ -53,7 +53,9 @@ export default function Experience() {
             <div className="exp__role" key={index}>
               <button
                 className="exp__role-header"
-                onClick={() => setExpandedIndex(expandedIndex === index ? null : index)}
+                onClick={() =>
+                  setExpandedIndex(expandedIndex === index ? null : index)
+                }
                 aria-expanded={expandedIndex === index}
               >
                 <div className="exp__role-info">
@@ -66,15 +68,30 @@ export default function Experience() {
                 <div className="exp__role-meta">
                   <span className="exp__date font-mono">{role.date}</span>
                   <svg
-                    className={`exp__chevron ${expandedIndex === index ? 'exp__chevron--open' : ''}`}
-                    width="20" height="20" viewBox="0 0 20 20" fill="none"
+                    className={`exp__chevron ${
+                      expandedIndex === index ? 'exp__chevron--open' : ''
+                    }`}
+                    width="20"
+                    height="20"
+                    viewBox="0 0 20 20"
+                    fill="none"
                   >
-                    <path d="M5 8l5 5 5-5" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round"/>
+                    <path
+                      d="M5 8l5 5 5-5"
+                      stroke="currentColor"
+                      strokeWidth="1.5"
+                      strokeLinecap="round"
+                      strokeLinejoin="round"
+                    />
                   </svg>
                 </div>
               </button>
 
-              <div className={`exp__role-detail ${expandedIndex === index ? 'exp__role-detail--open' : ''}`}>
+              <div
+                className={`exp__role-detail ${
+                  expandedIndex === index ? 'exp__role-detail--open' : ''
+                }`}
+              >
                 {role.descBullets && role.descBullets.length > 0 && (
                   <ul className="exp__bullets exp__bullets--compact">
                     {role.descBullets.map((bullet, i) => (
@@ -112,7 +129,11 @@ export default function Experience() {
           left: 0;
           right: 0;
           height: 2px;
-          background: linear-gradient(90deg, var(--accent-primary), var(--accent-secondary));
+          background: linear-gradient(
+            90deg,
+            var(--accent-primary),
+            var(--accent-secondary)
+          );
           border-radius: var(--radius-lg) var(--radius-lg) 0 0;
         }
 

@@ -8,7 +8,9 @@ export default function Certifications() {
     const el = sectionRef.current;
     if (!el) return;
     const observer = new IntersectionObserver(
-      ([entry]) => { if (entry.isIntersecting) el.classList.add('visible'); },
+      ([entry]) => {
+        if (entry.isIntersecting) el.classList.add('visible');
+      },
       { threshold: 0.1 }
     );
     observer.observe(el);
@@ -18,7 +20,11 @@ export default function Certifications() {
   if (!certifications || certifications.length === 0) return null;
 
   return (
-    <section id="certifications" className="certs section reveal" ref={sectionRef}>
+    <section
+      id="certifications"
+      className="certs section reveal"
+      ref={sectionRef}
+    >
       <div className="container">
         <span className="section-label">Certifications</span>
         <h2 className="section-title">Continuous learning.</h2>
@@ -27,7 +33,16 @@ export default function Certifications() {
           {certifications.map((cert, index) => (
             <div className="certs__card" key={index}>
               <div className="certs__icon">
-                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round">
+                <svg
+                  width="20"
+                  height="20"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  strokeWidth="1.5"
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                >
                   <circle cx="12" cy="8" r="7"></circle>
                   <polyline points="8.21 13.89 7 23 12 20 17 23 15.79 13.88"></polyline>
                 </svg>
@@ -36,9 +51,13 @@ export default function Certifications() {
                 <h4 className="certs__name">{cert.name}</h4>
                 <p className="certs__issuer font-mono">{cert.issuer}</p>
                 <div className="certs__meta">
-                  {cert.date && <span className="certs__date">{cert.date}</span>}
+                  {cert.date && (
+                    <span className="certs__date">{cert.date}</span>
+                  )}
                   {cert.credentialId && (
-                    <span className="certs__id font-mono">ID: {cert.credentialId}</span>
+                    <span className="certs__id font-mono">
+                      ID: {cert.credentialId}
+                    </span>
                   )}
                 </div>
               </div>

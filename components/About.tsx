@@ -8,7 +8,9 @@ export default function About() {
     const el = sectionRef.current;
     if (!el) return;
     const observer = new IntersectionObserver(
-      ([entry]) => { if (entry.isIntersecting) el.classList.add('visible'); },
+      ([entry]) => {
+        if (entry.isIntersecting) el.classList.add('visible');
+      },
       { threshold: 0.1 }
     );
     observer.observe(el);
@@ -24,7 +26,9 @@ export default function About() {
         <div className="about__grid">
           <div className="about__narrative">
             {aboutData.narrative.map((para, i) => (
-              <p key={i} className="about__para">{para}</p>
+              <p key={i} className="about__para">
+                {para}
+              </p>
             ))}
 
             <div className="about__highlights">
@@ -41,18 +45,33 @@ export default function About() {
           </div>
 
           <div className="about__journey">
-            <h3 className="about__journey-title font-mono">Professional Journey</h3>
+            <h3 className="about__journey-title font-mono">
+              Professional Journey
+            </h3>
             <div className="about__timeline">
               {journeyMilestones.map((milestone, i) => (
-                <div className={`about__milestone ${milestone.isCurrent ? 'about__milestone--current' : ''}`} key={i}>
+                <div
+                  className={`about__milestone ${
+                    milestone.isCurrent ? 'about__milestone--current' : ''
+                  }`}
+                  key={i}
+                >
                   <div className="about__milestone-marker">
                     <span className="about__milestone-dot"></span>
-                    {i < journeyMilestones.length - 1 && <span className="about__milestone-line"></span>}
+                    {i < journeyMilestones.length - 1 && (
+                      <span className="about__milestone-line"></span>
+                    )}
                   </div>
                   <div className="about__milestone-content">
-                    <span className="about__milestone-year font-mono">{milestone.year}</span>
-                    <h4 className="about__milestone-title">{milestone.title}</h4>
-                    <p className="about__milestone-desc">{milestone.description}</p>
+                    <span className="about__milestone-year font-mono">
+                      {milestone.year}
+                    </span>
+                    <h4 className="about__milestone-title">
+                      {milestone.title}
+                    </h4>
+                    <p className="about__milestone-desc">
+                      {milestone.description}
+                    </p>
                   </div>
                 </div>
               ))}

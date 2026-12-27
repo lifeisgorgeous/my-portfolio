@@ -8,7 +8,9 @@ export default function HowIWork() {
     const el = sectionRef.current;
     if (!el) return;
     const observer = new IntersectionObserver(
-      ([entry]) => { if (entry.isIntersecting) el.classList.add('visible'); },
+      ([entry]) => {
+        if (entry.isIntersecting) el.classList.add('visible');
+      },
       { threshold: 0.15 }
     );
     observer.observe(el);
@@ -23,14 +25,24 @@ export default function HowIWork() {
 
         <div className="process__grid">
           {processSteps.map((step, i) => (
-            <div className="process__step" key={i} style={{ transitionDelay: `${i * 0.1}s` }}>
+            <div
+              className="process__step"
+              key={i}
+              style={{ transitionDelay: `${i * 0.1}s` }}
+            >
               <span className="process__number font-mono">{step.number}</span>
               <h3 className="process__step-title">{step.title}</h3>
               <p className="process__step-desc">{step.description}</p>
               {i < processSteps.length - 1 && (
                 <div className="process__connector" aria-hidden="true">
                   <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
-                    <path d="M5 12h14M13 6l6 6-6 6" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round"/>
+                    <path
+                      d="M5 12h14M13 6l6 6-6 6"
+                      stroke="currentColor"
+                      strokeWidth="1.5"
+                      strokeLinecap="round"
+                      strokeLinejoin="round"
+                    />
                   </svg>
                 </div>
               )}

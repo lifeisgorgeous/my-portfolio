@@ -46,7 +46,8 @@ function AnimatedNumber({ value, suffix }: { value: string; suffix?: string }) {
 
   return (
     <span ref={ref} className="impact__value font-mono">
-      {display}{suffix || ''}
+      {display}
+      {suffix || ''}
     </span>
   );
 }
@@ -119,7 +120,11 @@ export default function ImpactMetrics() {
           font-weight: 800;
           letter-spacing: -0.03em;
           line-height: 1;
-          background: linear-gradient(135deg, var(--accent-warm) 0%, #f97316 100%);
+          background: linear-gradient(
+            135deg,
+            var(--accent-warm) 0%,
+            #f97316 100%
+          );
           -webkit-background-clip: text;
           -webkit-text-fill-color: transparent;
           background-clip: text;
