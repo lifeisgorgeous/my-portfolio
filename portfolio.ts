@@ -78,7 +78,7 @@ export const idMergeData: IdMergeType = {
     { platform: 'Facebook', id: '884013' },
   ],
   after: 'SHOW-0417',
-  caption: 'Example IDs. The real matching reached 85% accuracy.',
+  caption: 'Example IDs. The real matching reached 97% accuracy.',
 };
 
 // ═══════════════════════════════════════════════
@@ -115,7 +115,7 @@ export const experience: ExperienceType[] = [
     start: '2025-05',
     descBullets: [
       'Drove full automation of dashboards, cutting manual ops by 40% and ensuring 24/7 availability',
-      'Proposed and led Content ID standardization across platforms, achieving 85% match accuracy and 100% stakeholder adoption',
+      'Proposed and led Content ID standardization across platforms, achieving 97% match accuracy and 100% stakeholder adoption',
       'Owned data-to-product handoff for Mojo features, directly improving feature-to-user alignment and delivery time by 25%',
       'Facilitated grooming and planning with engineering, product, and ops, improving team velocity by 35%',
       'Mentored junior analysts and bridged team gaps, raising output quality and onboarding speed by 50%',
@@ -195,8 +195,8 @@ export const caseStudies: CaseStudyType[] = [
     ],
     tools: ['SQL', 'Python', 'PostgreSQL', 'Looker Studio', 'Google Sheets'],
     outcome:
-      'Achieved 85% match accuracy across platforms and 100% stakeholder adoption. Cross-platform analytics became reliable for the first time, enabling unified content performance reporting.',
-    impactMetric: { value: '85%', label: 'match accuracy' },
+      'Achieved 97% match accuracy across platforms and 100% stakeholder adoption. Cross-platform analytics became reliable for the first time, enabling unified content performance reporting.',
+    impactMetric: { value: '97%', label: 'match accuracy' },
     lessons: [
       'Data standardization is a product problem, not just a technical one. You need active buy-in from every team that touches the data.',
       'Starting with the highest-traffic content first builds momentum and demonstrates value quickly.',
