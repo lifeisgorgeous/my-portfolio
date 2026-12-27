@@ -19,19 +19,20 @@ yarn lint                        # next lint, then prettier --check
 yarn format                      # prettier --write on the WHOLE repo
 ```
 
-`yarn lint` currently fails on formatting in existing files. Don't run
-`yarn format` in an unrelated PR: it rewrites many files.
+`yarn lint` should pass before every PR.
 
 ## Where things live
 
-- `portfolio.ts`: **edit this for site content** (hero, metrics, about,
-  experience, case studies, skills, certifications, contact, nav, SEO).
+- `portfolio.ts`: **edit this for site content** (hero, projects, career,
+  process, skills, certificates, articles, contact, nav, SEO). The Writing
+  section stays hidden until `articles` has an entry.
 - `types/sections.ts`: types for that content; update when its shape changes.
 - `components/`: one file per section, each with its own `<style jsx>` styles.
   Section headings and the JSON-LD in `SEO.tsx` are hardcoded here.
 - `pages/index.tsx`: which sections appear, and in what order.
 - `pages/_app.tsx`: loads the global stylesheet.
 - `styles/global.css`: design tokens (CSS variables) and shared classes.
+  Yellow is the only accent and means "featured or selected".
 - `public/`: images, favicon, `manifest.json`, `robots.txt`.
 
 ## Deployment

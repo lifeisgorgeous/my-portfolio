@@ -45,7 +45,7 @@ export default function SEO() {
 
       {/* Viewport */}
       <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-      <meta name="theme-color" content="#09090b" />
+      <meta name="theme-color" content="#ffc61a" />
 
       {/* Open Graph */}
       <meta property="og:type" content="website" />
@@ -63,6 +63,14 @@ export default function SEO() {
       <meta name="twitter:description" content={seoData.description} />
       <meta name="twitter:image" content={seoData.image} />
       <meta name="twitter:creator" content="@SolaimanHridoy1" />
+
+      <link
+        rel="preload"
+        href="/fonts/archivo-latin.woff2"
+        as="font"
+        type="font/woff2"
+        crossOrigin="anonymous"
+      />
 
       {/* Favicon */}
       <link rel="apple-touch-icon" sizes="120x120" href="/favicon.png" />

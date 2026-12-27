@@ -1,21 +1,18 @@
 import {
-  GreetingsType,
-  SEODataType,
-  SocialLinksType,
-  HeroDataType,
-  ImpactMetricType,
-  AboutDataType,
-  JourneyMilestoneType,
-  ProcessStepType,
-  ExperienceType,
-  CaseStudyType,
-  SkillGroupType,
-  CertificationType,
-  ExploringItemType,
-  ContactDataType,
-  PersonalitySectionType,
-  WritingCategoryType,
   ArticleType,
+  CareerDataType,
+  CaseStudyType,
+  CertificationType,
+  ContactDataType,
+  ExperienceType,
+  GreetingsType,
+  HeroDataType,
+  IdMergeType,
+  PersonalitySectionType,
+  ProcessStepType,
+  SEODataType,
+  SkillGroupType,
+  SocialLinksType,
 } from './types/sections';
 
 // ═══════════════════════════════════════════════
@@ -49,10 +46,8 @@ export const openSource = {
 // ═══════════════════════════════════════════════
 
 export const navItems = [
-  { label: 'Home', href: '#hero' },
-  { label: 'Case Studies', href: '#case-studies' },
-  { label: 'About', href: '#about' },
-  { label: 'Experience', href: '#experience' },
+  { label: 'Projects', href: '#projects' },
+  { label: 'Career', href: '#career' },
   { label: 'Skills', href: '#skills' },
   { label: 'Contact', href: '#contact' },
 ];
@@ -62,173 +57,76 @@ export const navItems = [
 // ═══════════════════════════════════════════════
 
 export const heroData: HeroDataType = {
-  eyebrow: 'TECHNICAL PRODUCT MANAGEMENT · DATA · AI',
-  headline: 'I turn data and complex problems into better products.',
-  subheadline:
-    "I'm Solaiman Hridoy, a Technical Product Manager working at the intersection of product, data, technology, and AI to build systems and products that turn insights into measurable impact.",
-  primaryCTA: { label: 'Explore My Work', href: '#case-studies' },
+  headline: "I gave Bongo's shows one ID across OTT, YouTube and Facebook",
+  intro:
+    "I'm Solaiman Hridoy, Technical Product Manager at the streaming platform Bongo. Every platform numbered the same show differently, so nobody could trust a cross-platform report. I proposed one ID, designed the matching logic and got every stakeholder using it.",
+  primaryCTA: {
+    label: 'See how it worked',
+    href: '#content-id-standardization',
+  },
   secondaryCTA: {
-    label: 'View Resume',
+    label: 'View resume',
     href: 'https://www.canva.com/design/DAExkMYMIDw/L0ryYqGCOjf0AAYrdh_0Gg/view?utm_content=DAExkMYMIDw&utm_campaign=designshare&utm_medium=link&utm_source=publishsharelink',
   },
-  credibilityLine: 'Product · Data · AI · OTT · Digital Media',
 };
 
-// ═══════════════════════════════════════════════
-// IMPACT METRICS
-// ═══════════════════════════════════════════════
-
-export const impactMetrics: ImpactMetricType[] = [
-  {
-    value: '40',
-    suffix: '%',
-    label: 'Reduction in manual reporting operations',
-  },
-  {
-    value: '35',
-    suffix: '%',
-    label: 'Improvement in team velocity',
-  },
-  {
-    value: '25',
-    suffix: '%',
-    label: 'Faster feature-to-user alignment',
-  },
-  {
-    value: 'Millions',
-    suffix: '+',
-    label: 'Users impacted across digital media ecosystems',
-  },
-];
-
-// ═══════════════════════════════════════════════
-// ABOUT
-// ═══════════════════════════════════════════════
-
-export const aboutData: AboutDataType = {
-  title: 'Product thinker. Data practitioner. Technical problem solver.',
-  narrative: [
-    'I started my career in Computer Science, writing code, building full-stack applications, and learning how software systems work from the inside. That technical background shaped how I think about products: structurally, realistically, and with a clear focus on what can actually be built.',
-    'I then moved into data analytics at Bongo. Over three years, I focused on turning raw platform data into actionable insights by automating reporting pipelines, building dashboards for revenue and content performance, and working directly with leadership to translate numbers into business strategy across our OTT, MCN, and Studio ecosystems.',
-    'That experience led naturally into product. Today, as a Technical Product Manager, I work where data meets product decisions. I write PRDs, facilitate sprint planning with engineering, drive cross-functional alignment, and make sure we are building the right things, not just building things right. Across every role, the goal has remained consistent: understand the problem clearly, ground the solution in data, and collaborate with teams to ship features that deliver real outcomes.',
+// The hero picture. These IDs are made up to show the idea.
+export const idMergeData: IdMergeType = {
+  before: [
+    { platform: 'OTT', id: 'BN-20417' },
+    { platform: 'YouTube', id: 'xQ7_kd2Lw' },
+    { platform: 'Facebook', id: '884013' },
   ],
-  highlights: [
-    {
-      icon: '◆',
-      title: 'Product & Data',
-      desc: 'Bridging the gap between data insights and product decisions for millions of users',
-    },
-    {
-      icon: '◆',
-      title: 'Impact-Driven',
-      desc: 'Optimizing platform features across OTT, MCN & Studio ecosystems at Bongo',
-    },
-    {
-      icon: '◆',
-      title: 'Cross-functional Leader',
-      desc: 'Aligning engineering, content, and business teams around data-driven strategy',
-    },
-  ],
+  after: 'SHOW-0417',
+  caption: 'Example IDs. The real matching reached 85% accuracy.',
 };
-
-// ═══════════════════════════════════════════════
-// JOURNEY
-// ═══════════════════════════════════════════════
-
-export const journeyMilestones: JourneyMilestoneType[] = [
-  {
-    year: '2021',
-    title: 'CS Graduate & Full Stack Developer',
-    description:
-      'Graduated in Computer Science & Engineering from USTC. Built full-stack applications with Python, Django, Vue.js, and PostgreSQL at Rfera Technology.',
-  },
-  {
-    year: '2022',
-    title: 'Analytics Executive at Bongo',
-    description:
-      'Entered the world of data analytics. Automated reporting dashboards, analyzed cross-platform campaign data, and collaborated across teams.',
-  },
-  {
-    year: '2023',
-    title: 'Senior Analytics Executive',
-    description:
-      'Led analytics across revenue, content, and subscriber metrics. Automated pipelines with Python and R, cutting manual workload by 30%. Drove web analytics improvements.',
-  },
-  {
-    year: '2025',
-    title: 'Technical Product Manager',
-    description:
-      'Transitioned into product ownership. Leading product planning, engineering collaboration, sprint facilitation, and AI product strategy at Bongo.',
-    isCurrent: true,
-  },
-  {
-    year: '2026',
-    title: 'Product, Data & AI',
-    description:
-      'Building at the intersection of product management, data analytics, and AI, with a focus on scalable systems and measurable outcomes.',
-    isCurrent: true,
-  },
-];
 
 // ═══════════════════════════════════════════════
 // HOW I WORK
 // ═══════════════════════════════════════════════
 
 export const processSteps: ProcessStepType[] = [
-  {
-    number: '01',
-    title: 'Understand',
-    description: 'Business problem → user problem → data',
-  },
-  {
-    number: '02',
-    title: 'Frame',
-    description: 'Hypotheses → requirements → success metrics',
-  },
-  {
-    number: '03',
-    title: 'Build',
-    description: 'PRD → user stories → engineering collaboration',
-  },
-  {
-    number: '04',
-    title: 'Measure',
-    description: 'Product analytics → KPIs → outcomes',
-  },
-  {
-    number: '05',
-    title: 'Iterate',
-    description: 'Learn → prioritize → improve',
-  },
+  { title: 'Understand', description: 'Business problem, user problem, data' },
+  { title: 'Frame', description: 'Hypotheses, requirements, success metrics' },
+  { title: 'Build', description: 'PRD, user stories, work with engineering' },
+  { title: 'Measure', description: 'Product analytics, KPIs, outcomes' },
+  { title: 'Iterate', description: 'Learn, prioritize, improve' },
 ];
 
 // ═══════════════════════════════════════════════
-// EXPERIENCE
+// CAREER
 // ═══════════════════════════════════════════════
 
+export const careerData: CareerDataType = {
+  title: 'From writing code to deciding what gets built',
+  intro: [
+    'I graduated in Computer Science and Engineering from USTC in 2021 and started out building full-stack applications. Then I spent three years in analytics at Bongo, turning platform data into decisions with leadership.',
+    'Today I write the PRDs, plan sprints with engineering and check the results against the data, for products used by millions of people.',
+  ],
+};
+
+// start and end are 'YYYY-MM' and set where each role sits on the time grid.
+// Leave end out for the current role.
 export const experience: ExperienceType[] = [
   {
     role: 'Technical Product Manager',
-    company: 'Bongo (Stellar Digital Limited)',
-    companyLogo: '/img/icons/common/bongo.png',
+    company: 'Bongo',
     date: 'May 2025 – Present',
-    desc: 'Product Management · Technical Strategy · Cross-functional Leadership · OTT Platform · AI Product Strategy · Agile · Scrum',
-    isFeatured: true,
+    start: '2025-05',
     descBullets: [
       'Drove full automation of dashboards, cutting manual ops by 40% and ensuring 24/7 availability',
       'Proposed and led Content ID standardization across platforms, achieving 85% match accuracy and 100% stakeholder adoption',
       'Owned data-to-product handoff for Mojo features, directly improving feature-to-user alignment and delivery time by 25%',
       'Facilitated grooming and planning with engineering, product, and ops, improving team velocity by 35%',
       'Mentored junior analysts and bridged team gaps, raising output quality and onboarding speed by 50%',
-      'Successfully transitioned into product ownership through applied AI product strategy and execution',
     ],
   },
   {
     role: 'Senior Analytics Executive',
-    company: 'Bongo (Stellar Digital Limited)',
-    companyLogo: '/img/icons/common/bongo.png',
+    company: 'Bongo',
     date: 'Feb 2023 – Apr 2025',
-    desc: 'Data Analytics · SQL · Python · R · Dashboards · Google Analytics · Looker Studio · Tableau · Web Analytics',
+    start: '2023-02',
+    end: '2025-04',
     descBullets: [
       'Automated monthly and weekly content reports and dashboards, reducing reporting time by 40% and saving the team 20 hours per week.',
       'Generated comprehensive reports summarizing campaign data and key insights using SQL query, leading to a 25% increase in campaign optimization efficiency and a 15% boost in client satisfaction.',
@@ -238,10 +136,10 @@ export const experience: ExperienceType[] = [
   },
   {
     role: 'Analytics Executive',
-    company: 'Bongo (Stellar Digital Limited)',
-    companyLogo: '/img/icons/common/bongo.png',
+    company: 'Bongo',
     date: 'Feb 2022 – Jan 2023',
-    desc: 'SQL · Google Data Studio · Data Collection · Data Analysis · Campaign Analytics · Cross-functional Collaboration',
+    start: '2022-02',
+    end: '2023-01',
     descBullets: [
       'Automated monthly and weekly content reports and dashboards, streamlining reporting processes and saving the team valuable time.',
       'Generated comprehensive reports summarizing campaign data and key insights, enabling quick identification of improvement areas.',
@@ -251,9 +149,9 @@ export const experience: ExperienceType[] = [
   {
     role: 'Data Analyst',
     company: 'Upskill',
-    companyLogo: '/img/icons/common/upskill.jpeg',
     date: 'Dec 2021 – Jan 2022',
-    desc: 'Data Analysis · Data Visualization · Google Analytics · Microsoft Excel · Google Sheets · Tableau',
+    start: '2021-12',
+    end: '2022-01',
     descBullets: [
       'Conducted comprehensive analysis of EdTech project datasets, involving data collection, management, and cleanup, resulting in a 20% improvement in data accuracy.',
       'Leveraged statistical data analysis and data visualization to create insightful reports, enabling the core team to make data-driven decisions that contributed to a 10% increase in user engagement.',
@@ -262,9 +160,9 @@ export const experience: ExperienceType[] = [
   {
     role: 'Full Stack Web Developer',
     company: 'Rfera Technology',
-    companyLogo: '/img/icons/common/rfera.jpeg',
     date: 'Mar 2021 – Jun 2021',
-    desc: 'Python · Django · Vue.js · PostgreSQL · REST APIs · IoT · Postman',
+    start: '2021-03',
+    end: '2021-06',
     descBullets: [
       'Writing the source code and documentation for an IOT-based project using Python, Django, and Vue.js.',
       'Testing API with Postman',
@@ -279,10 +177,36 @@ export const experience: ExperienceType[] = [
 
 export const caseStudies: CaseStudyType[] = [
   {
+    id: 'content-id-standardization',
+    title: 'Content ID standardization',
+    summary:
+      'The same show had a different ID on OTT, YouTube and Facebook. I designed one ID and the logic to match them.',
+    problem:
+      "Content across Bongo's platforms (OTT, YouTube, Facebook) lacked a unified identification system. The same piece of content had different IDs on different platforms, making cross-platform analytics unreliable.",
+    context:
+      'Without standardized Content IDs, teams could not accurately track content performance across platforms, leading to fragmented insights and conflicting reports to stakeholders.',
+    role: 'Proposed the Content ID standardization project, designed the matching logic, coordinated with engineering and content teams, and drove 100% stakeholder adoption.',
+    approach: [
+      'Mapped content catalogues across all platforms to identify naming inconsistencies',
+      'Designed a standardized Content ID schema that could work across OTT, YouTube, and Facebook',
+      'Built matching algorithms to reconcile existing content with the new ID system',
+      'Worked with engineering to integrate the standard into platform databases',
+      'Presented the system to stakeholders and iterated based on feedback',
+    ],
+    tools: ['SQL', 'Python', 'PostgreSQL', 'Looker Studio', 'Google Sheets'],
+    outcome:
+      'Achieved 85% match accuracy across platforms and 100% stakeholder adoption. Cross-platform analytics became reliable for the first time, enabling unified content performance reporting.',
+    impactMetric: { value: '85%', label: 'match accuracy' },
+    lessons: [
+      'Data standardization is a product problem, not just a technical one. You need active buy-in from every team that touches the data.',
+      'Starting with the highest-traffic content first builds momentum and demonstrates value quickly.',
+    ],
+  },
+  {
     id: 'analytics-automation',
-    number: '01',
-    title: 'Analytics Reporting Automation',
-    category: 'Data · Automation · Product Operations',
+    title: 'Analytics reporting automation',
+    summary:
+      'Reporting took the team more than 20 hours a week. I automated the pipelines and dashboards end to end.',
     problem:
       'Monthly and weekly reporting at Bongo required significant manual effort. Pulling data from multiple platforms, formatting dashboards, and distributing reports consumed 20+ hours per week across the analytics team.',
     context:
@@ -305,10 +229,7 @@ export const caseStudies: CaseStudyType[] = [
     ],
     outcome:
       'Reduced manual reporting effort by 40%, saving the team approximately 20 hours per week. Dashboards became available 24/7 with real-time data, enabling faster stakeholder decisions.',
-    impactMetric: {
-      value: '40%',
-      label: 'Reduction in manual reporting effort',
-    },
+    impactMetric: { value: '40%', label: 'less manual reporting' },
     lessons: [
       'Automation is most effective when you standardize the process before automating it.',
       'Stakeholder buy-in comes from showing time savings in the first week, not promising them.',
@@ -316,36 +237,10 @@ export const caseStudies: CaseStudyType[] = [
     ],
   },
   {
-    id: 'content-id-standardization',
-    number: '02',
-    title: 'Content ID Standardization',
-    category: 'Data Product · Platform · Standardization',
-    problem:
-      "Content across Bongo's platforms (OTT, YouTube, Facebook) lacked a unified identification system. The same piece of content had different IDs on different platforms, making cross-platform analytics unreliable.",
-    context:
-      'Without standardized Content IDs, teams could not accurately track content performance across platforms, leading to fragmented insights and conflicting reports to stakeholders.',
-    role: 'Proposed the Content ID standardization project, designed the matching logic, coordinated with engineering and content teams, and drove 100% stakeholder adoption.',
-    approach: [
-      'Mapped content catalogues across all platforms to identify naming inconsistencies',
-      'Designed a standardized Content ID schema that could work across OTT, YouTube, and Facebook',
-      'Built matching algorithms to reconcile existing content with the new ID system',
-      'Worked with engineering to integrate the standard into platform databases',
-      'Presented the system to stakeholders and iterated based on feedback',
-    ],
-    tools: ['SQL', 'Python', 'PostgreSQL', 'Looker Studio', 'Google Sheets'],
-    outcome:
-      'Achieved 85% match accuracy across platforms and 100% stakeholder adoption. Cross-platform analytics became reliable for the first time, enabling unified content performance reporting.',
-    impactMetric: { value: '85%', label: 'Match accuracy, 100% adoption' },
-    lessons: [
-      'Data standardization is a product problem, not just a technical one. You need active buy-in from every team that touches the data.',
-      'Starting with the highest-traffic content first builds momentum and demonstrates value quickly.',
-    ],
-  },
-  {
     id: 'mojo-product',
-    number: '03',
-    title: 'Mojo Product Work',
-    category: 'Product Management · OTT · Data',
+    title: 'Mojo product delivery',
+    summary:
+      'Mojo features were shipping slower than they should. I owned the handoff from data to specs to engineering.',
     problem:
       'Mojo features at Bongo needed a structured product development process to translate business requirements into clear technical specifications, ensuring smooth handoff between data insights, product requirements, and engineering execution.',
     context:
@@ -368,7 +263,7 @@ export const caseStudies: CaseStudyType[] = [
     ],
     outcome:
       'Improved feature-to-user alignment and delivery time by 25%. Team velocity increased by 35% through structured grooming and planning processes.',
-    impactMetric: { value: '25%', label: 'Faster feature delivery' },
+    impactMetric: { value: '25%', label: 'faster delivery' },
     lessons: [
       'Clear acceptance criteria in user stories eliminates most back-and-forth during development.',
       'Data-backed prioritization makes stakeholder alignment faster because you argue with evidence, not opinions.',
@@ -377,9 +272,9 @@ export const caseStudies: CaseStudyType[] = [
   },
   {
     id: 'salahuddin-ayyubi',
-    number: '04',
-    title: 'Salahuddin Ayyubi Website',
-    category: 'AI-assisted Development · Product · Web',
+    title: 'Salahuddin Ayyubi website',
+    summary:
+      'A promotional site was due before a press event. I took it from Figma to live with Claude Code.',
     problem:
       'A promotional website was needed before a scheduled press/event deadline for the "Salahuddin Ayyubi" project. Traditional development timelines would not meet the deadline.',
     context:
@@ -401,7 +296,7 @@ export const caseStudies: CaseStudyType[] = [
     ],
     outcome:
       'Delivered a complete, responsive promotional website in approximately 3 hours, well before the event deadline, demonstrating the viability of AI-assisted product execution for rapid prototyping and deployment.',
-    impactMetric: { value: '~3hrs', label: 'Design to deployment' },
+    impactMetric: { value: '~3 hrs', label: 'from design to live' },
     lessons: [
       'AI-assisted development is most powerful when the human brings clear product vision and design direction.',
       'Prompt engineering is a product skill: structuring effective prompts is essentially writing clear micro-specifications.',
@@ -409,9 +304,9 @@ export const caseStudies: CaseStudyType[] = [
   },
   {
     id: 'customer-segmentation',
-    number: '05',
-    title: 'Customer Segmentation & Analytics',
-    category: 'Data Science · Customer Analytics',
+    title: 'Customer segmentation',
+    summary:
+      'Content and marketing treated millions of viewers as one audience. I built segments both teams could act on.',
     problem:
       'Understanding user behavior and creating meaningful audience segments was critical for content strategy and marketing decisions, but the team lacked a structured segmentation framework.',
     context:
@@ -434,7 +329,7 @@ export const caseStudies: CaseStudyType[] = [
     ],
     outcome:
       'Delivered actionable user segments that informed content strategy and marketing campaigns. Cohort analysis provided ongoing visibility into user retention and engagement patterns across platforms.',
-    impactMetric: { value: 'Multi-platform', label: 'Segmentation framework' },
+    impactMetric: { value: '3 platforms', label: 'in one framework' },
     lessons: [
       'The best segmentation is the one that non-technical stakeholders can actually use to make decisions.',
       'Visualizations that tell a story drive action; tables of numbers get ignored.',
@@ -450,13 +345,11 @@ export const skillGroups: SkillGroupType[] = [
   {
     category: 'Product',
     skills: [
-      'Product Strategy',
-      'Product Discovery',
-      'PRD & User Stories',
+      'Product strategy',
+      'PRDs and user stories',
       'Roadmapping',
-      'Agile / Scrum',
-      'Stakeholder Management',
-      'Cross-functional Leadership',
+      'Agile and Scrum',
+      'Stakeholder management',
     ],
   },
   {
@@ -465,34 +358,35 @@ export const skillGroups: SkillGroupType[] = [
       'SQL',
       'Python',
       'R',
-      'PostgreSQL',
       'BigQuery',
-      'Tableau',
       'Looker Studio',
+      'Tableau',
       'GA4',
-      'Excel / Google Sheets',
     ],
   },
   {
-    category: 'AI & Technology',
+    category: 'AI',
     skills: [
-      'AI Product Strategy',
-      'Prompt Engineering',
-      'AI-assisted Development',
-      'APIs',
-      'GitHub',
-      'Automation',
+      'AI product strategy',
+      'Prompt engineering',
+      'AI-assisted development',
     ],
   },
   {
-    category: 'Domain',
+    category: 'Streaming',
     skills: [
-      'OTT',
-      'Digital Media',
-      'Subscription Products',
-      'Content Analytics',
-      'Revenue Analytics',
-      'Audience Analytics',
+      'Subscription products',
+      'Content analytics',
+      'Revenue analytics',
+      'Audience analytics',
+    ],
+  },
+  {
+    category: 'Exploring now',
+    skills: [
+      'Data-driven personalization',
+      'AI product management',
+      'Building independent products',
     ],
   },
 ];
@@ -547,34 +441,12 @@ export const certifications: CertificationType[] = [
 ];
 
 // ═══════════════════════════════════════════════
-// CURRENTLY EXPLORING
-// ═══════════════════════════════════════════════
-
-export const exploringItems: ExploringItemType[] = [
-  { label: 'AI Product Management' },
-  { label: 'AI-assisted product development' },
-  { label: 'Product analytics' },
-  { label: 'Data-driven personalization' },
-  { label: 'OTT & digital media products' },
-  { label: 'Analytics automation' },
-  { label: 'Building independent products' },
-];
-
-// ═══════════════════════════════════════════════
-// WRITING CATEGORIES
+// WRITING
 // ═══════════════════════════════════════════════
 
 // The Writing section stays hidden until this list has an article, e.g.
 // { title: 'My first post', href: 'https://…', date: 'Jan 2027' }
 export const articles: ArticleType[] = [];
-
-export const writingCategories: WritingCategoryType[] = [
-  { label: 'Product Management' },
-  { label: 'Data Analytics' },
-  { label: 'AI' },
-  { label: 'OTT / Digital Media' },
-  { label: 'Career & Learning' },
-];
 
 // ═══════════════════════════════════════════════
 // PERSONALITY
@@ -595,7 +467,7 @@ export const contactData: ContactDataType = {
     "Whether you're building a product, working with complex data, or exploring what AI can make possible, I'd love to connect.",
   links: [
     {
-      label: 'Email Me',
+      label: 'Email me',
       href: 'mailto:solaimanhridoy@gmail.com',
       icon: 'email',
     },
